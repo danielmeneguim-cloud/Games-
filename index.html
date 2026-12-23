@@ -169,7 +169,7 @@ const HEROES=[
  {id:'urso',n:'Neve',d:'Urso polar',c:'#f3f6fa',c2:'#ffffff',c3:'#c9d2dc'}];
 for(const h of HEROES){for(const k of['perk','pow','def','jmp','lives','kspd','shot','balls','magnet','coin2','keepslow','gkfast','flick','sweep','shield','gap','spd','cheese','sniff','fly','city'])delete h[k];h.pow=1;h.def=1;h.jmp=1;h.lives=3}
 const GAMES=[
- {id:'corrida',n:'Grande Prêmio',d:'Corrida de kart de 3 voltas com itens.',u:'pts',svg:'<rect width="64" height="64" fill="#2f9e5b"/><path d="M14 0h36v64H14z" fill="#3d3d55"/><path d="M31 4h2v12h-2zM31 26h2v12h-2zM31 48h2v12h-2z" fill="#fff"/><rect x="21" y="26" width="22" height="30" rx="8" fill="#ef3b55" stroke="#1a1030" stroke-width="3"/><circle cx="32" cy="36" r="6" fill="#ff8a1f" stroke="#1a1030" stroke-width="2"/>'},
+ {id:'corrida',n:'Grande Prêmio',d:'Corrida de kart de 3 ou 5 voltas com itens.',u:'pts',svg:'<rect width="64" height="64" fill="#2f9e5b"/><path d="M14 0h36v64H14z" fill="#3d3d55"/><path d="M31 4h2v12h-2zM31 26h2v12h-2zM31 48h2v12h-2z" fill="#fff"/><rect x="21" y="26" width="22" height="30" rx="8" fill="#ef3b55" stroke="#1a1030" stroke-width="3"/><circle cx="32" cy="36" r="6" fill="#ff8a1f" stroke="#1a1030" stroke-width="2"/>'},
  {id:'surf',n:'Trilhos turbo',d:'Corra nos trilhos: pule, role e troque de pista.',u:'pts',svg:'<rect width="64" height="64" fill="#ffb36b"/><path d="M20 24h24l14 40H6z" fill="#9a8b7a"/><path d="M26 24L16 64M38 24l10 40" stroke="#fff" stroke-width="2"/><rect x="36" y="28" width="14" height="20" rx="3" fill="#3a86ff" stroke="#1a1030" stroke-width="3"/><circle cx="24" cy="48" r="7" fill="#ff8a1f" stroke="#1a1030" stroke-width="3"/>'},
  {id:'botao',n:'Futebol de botão',d:'Seleções ou times do Brasileirão 2027. Quem fizer 3 gols vence.',u:'vitórias',svg:'<rect width="64" height="64" fill="#2fbf71"/><path d="M0 32h64" stroke="#fff" stroke-width="2"/><circle cx="32" cy="32" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="18" cy="46" r="8" fill="#1f8f3a" stroke="#1a1030" stroke-width="2"/><circle cx="18" cy="46" r="5" fill="#ffdc02"/><circle cx="46" cy="18" r="8" fill="#ffffff" stroke="#1a1030" stroke-width="2"/><circle cx="46" cy="18" r="5" fill="#75aadb"/><circle cx="30" cy="36" r="4" fill="#fff" stroke="#1a1030" stroke-width="2"/>'},
  {id:'basquete',n:'Basquete',d:'Escolha um time da NBA e acerte o máximo de cestas em 60 segundos.',u:'pts',svg:'<rect width="64" height="64" fill="#2a1a5e"/><rect x="14" y="6" width="36" height="22" rx="3" fill="#fff" stroke="#1a1030" stroke-width="2"/><ellipse cx="32" cy="30" rx="11" ry="3" fill="none" stroke="#ff3b30" stroke-width="3"/><circle cx="30" cy="50" r="10" fill="#ff8a1f" stroke="#1a1030" stroke-width="2"/><path d="M20 50h20M30 40v20" stroke="#5b2a0a" stroke-width="2"/>'},
@@ -179,7 +179,7 @@ const GAMES=[
  {id:'sinuca',n:'Sinuca 8 bolas',d:'Encaçape seu grupo e depois a bola 8.',u:'vitórias',svg:'<rect width="64" height="64" fill="#7a4a1e"/><rect x="8" y="8" width="48" height="48" rx="4" fill="#1f8f6a"/><circle cx="12" cy="12" r="5" fill="#0b0716"/><circle cx="52" cy="52" r="5" fill="#0b0716"/><circle cx="26" cy="30" r="7" fill="#111"/><circle cx="26" cy="30" r="3" fill="#fff"/><circle cx="40" cy="38" r="7" fill="#fff" stroke="#1a1030" stroke-width="2"/>'},
  {id:'poker',n:'Pôquer',d:'Texas Hold\'em contra o adversário. Ganhe todas as fichas.',u:'vitórias',svg:'<rect width="64" height="64" fill="#14553a"/><rect x="8" y="14" width="22" height="32" rx="3" fill="#fffdf6" stroke="#1a1030" stroke-width="2" transform="rotate(-8 19 30)"/><rect x="24" y="12" width="22" height="32" rx="3" fill="#fffdf6" stroke="#1a1030" stroke-width="2" transform="rotate(8 35 28)"/><text x="36" y="34" font-size="16" text-anchor="middle" fill="#d62839">A</text><circle cx="50" cy="50" r="9" fill="#ff8a00" stroke="#fff" stroke-width="3"/>'},
  {id:'truco',n:'Truco',d:'Truco paulista contra o computador. Quem fizer 12 pontos vence.',u:'vitórias',svg:'<rect width="64" height="64" fill="#14553a"/><rect x="10" y="12" width="26" height="38" rx="4" fill="#fffdf6" stroke="#1a1030" stroke-width="2" transform="rotate(-10 23 31)"/><rect x="28" y="14" width="26" height="38" rx="4" fill="#fffdf6" stroke="#ffd23f" stroke-width="3" transform="rotate(10 41 33)"/><text x="42" y="40" font-size="18" text-anchor="middle" fill="#1a1030">♣</text><text x="20" y="36" font-size="14" text-anchor="middle" fill="#d62839">♥</text>'},
- {id:'pontos',n:'Ligue os pontos',d:'Ligue pontos da mesma cor. Feche um quadrado para limpar a cor toda.',u:'pts',svg:'<rect width="64" height="64" fill="#f5f3ee"/><path d="M14 14H32V32H14z" fill="none" stroke="#3a86ff" stroke-width="5" stroke-linejoin="round"/><circle cx="14" cy="14" r="6" fill="#3a86ff"/><circle cx="32" cy="14" r="6" fill="#3a86ff"/><circle cx="32" cy="32" r="6" fill="#3a86ff"/><circle cx="14" cy="32" r="6" fill="#3a86ff"/><circle cx="50" cy="14" r="6" fill="#ff3b30"/><circle cx="50" cy="32" r="6" fill="#ffcc00"/><circle cx="14" cy="50" r="6" fill="#34c759"/><circle cx="32" cy="50" r="6" fill="#af52de"/><circle cx="50" cy="50" r="6" fill="#ff3b30"/>'},
+ {id:'pontos',n:'Ligue os pontos',d:'Ligue cada par de cores e preencha todo o tabuleiro. Níveis cada vez maiores.',u:'nível',svg:'<rect width="64" height="64" fill="#2d5d8a"/><rect x="6" y="6" width="52" height="52" rx="4" fill="#0b1e33"/><path d="M14 14V34H34" fill="none" stroke="#32d7f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="14" r="6" fill="#32d7f0"/><circle cx="34" cy="34" r="6" fill="#32d7f0"/><path d="M24 14H50V50H14" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="14" r="6" fill="#ffd60a"/><circle cx="14" cy="50" r="6" fill="#ffd60a"/>'},
  {id:'zigzag',n:'Ziguezague',d:'Toque para virar a bola e não cair do caminho.',u:'pts',svg:'<rect width="64" height="64" fill="#e8f0ff"/><path d="M8 50l14-8 14 8 14-8 6 4-20 12-14-8-14 8z" fill="#7aa7f0"/><path d="M14 34l14-8 14 8 14-8" stroke="#3a6fd0" stroke-width="8" fill="none" stroke-linejoin="round"/><circle cx="28" cy="22" r="6" fill="#ff8a1f" stroke="#1a1030" stroke-width="2"/>'},
  {id:'vidro',n:'Quebra-vidro',d:'Lance bolas e estilhace o vidro no caminho.',u:'m',svg:'<rect width="64" height="64" fill="#e8f4ff"/><path d="M4 4l16 16M60 4L44 20M4 60l16-16M60 60L44 44" stroke="#7aa7d6" stroke-width="2"/><rect x="20" y="20" width="24" height="24" fill="#78c8ff88" stroke="#4aa3d9" stroke-width="3"/><path d="M28 26l6 8-8 4" stroke="#fff" stroke-width="2" fill="none"/><circle cx="46" cy="48" r="6" fill="#ff8a1f" stroke="#1a1030" stroke-width="2"/>'},
  {id:'voo',n:'Voo turbo',d:'Toque para voar entre as torres. Depois, fundo do mar!',u:'pts',
@@ -297,20 +297,20 @@ function hubLoop(ts){
 }
 
 const RULES={
- corrida:['Corrida de 3 voltas contra 4 rivais.','O kart acelera sozinho. Segure ◀ ou ▶ (ou toque no lado esquerdo ou direito da tela) para fazer as curvas: ele não vira sozinho.','Fora do asfalto o kart fica bem mais lento.','Se passar muito perto de outro kart, vocês batem, perdem velocidade e são empurrados para o lado.','Passe pelas caixas "?" para ganhar um item. Use no botão do meio: Turbo deixa você mais rápido; Óleo fica na pista e faz o rival rodar.','Pontos pela chegada: 1º lugar 1000, 2º 700, 3º 500, 4º 300 e 5º 150.'],
+ corrida:["Corrida de 3 ou 5 voltas (você escolhe antes de largar) contra 4 rivais.","O kart acelera sozinho. Segure ◀ ou ▶ (ou toque no lado esquerdo ou direito da tela) para fazer as curvas: ele não vira sozinho.","Fora do asfalto o kart fica bem mais lento.","Se passar muito perto de outro kart, vocês batem, perdem velocidade e são empurrados para o lado.","Passe pelas caixas \"?\" para ganhar um item. Use no botão do meio: Turbo deixa você mais rápido; Óleo fica na pista e faz o rival rodar.","Pontos pela chegada: 1º lugar 1000, 2º 700, 3º 500, 4º 300 e 5º 150."],
  surf:['Seu herói corre sozinho pelos trilhos.','Deslize para a esquerda ou direita para trocar de trilho.','Deslize para cima para pular as barreiras baixas.','Deslize para baixo para rolar por baixo das placas altas.','Desvie dos trens: alguns vêm na sua direção.','Cada moeda vale 10 pontos. Uma batida termina a corrida.'],
  botao:["Escolha jogar com Seleções ou com Times do Brasileirão 2027 e depois escolha o seu.","Você ataca para cima. Arraste um botão seu para trás e solte para chutar: quanto mais longe arrastar, mais forte.","Se o seu botão tocar na bola, você chuta de novo (até 3 vezes seguidas). Se não tocar, a vez passa para o rival.","Os goleiros se mexem sozinhos, devagar.","A partida vai até 3 gols: quem marcar 3 primeiro vence."],
  curling:["Partida oficial com 8 ends (ou rápida com 4). Em cada end, cada um lança 8 pedras, alternando. Pedras cinza: as suas têm listra vermelha; as do adversário, listra amarela.","Martelo: quem lança a última pedra do end leva vantagem. Quem marca pontos no end lança primeiro no próximo; se ninguém marca (end em branco), o martelo continua com o mesmo time.","Toque no botão amarelo para escolher o giro: a pedra faz curva para esse lado. Arraste para trás e solte para lançar (mais longe = mais força).","Enquanto a sua pedra desliza, segure o dedo na tela para varrer: ela vai mais longe e faz menos curva.","A pedra precisa passar da linha vermelha (linha de jogo); se parar antes, ou sair pelas laterais ou pelo fundo, sai do jogo.","Zona de proteção: até a 5ª pedra do end, não se pode tirar do jogo as pedras do adversário que estão entre a linha de jogo e a casa. Se isso acontecer, as pedras voltam para o lugar e a pedra lançada sai.","Pontuação: só um time pontua por end, o que tiver a pedra mais perto do centro. Ele ganha 1 ponto para cada pedra mais perto do centro que a melhor pedra do adversário.","Empatou no final? Joga-se um end extra."],
- sinuca:["Antes de começar, escolha a cor da mesa.","Você joga contra um rival, cada um na sua vez. Arraste o dedo para mirar e puxar a força; solte para tacar. A linha pontilhada mostra a direção.","A primeira bola que alguém encaçapar define os grupos: lisas (1 a 7) ou listradas (9 a 15). Encaçapou uma bola do seu grupo, joga de novo.","Falta: a branca cair, não tocar em nenhuma bola ou tocar primeiro numa bola do rival.","Quem faz falta perde a vez e a menor bola do adversário sai da mesa (depois que os grupos foram definidos).","Encaçape todas as bolas do seu grupo e depois a 8 para vencer. Se a 8 cair antes da hora, você perde."],
+ sinuca:["Antes de começar, escolha a cor da mesa.","Você joga contra um rival, cada um na sua vez. Arraste o dedo em qualquer lugar da tela, no sentido contrário de onde quer mandar a bola: quanto mais arrastar, mais forte. Solte para tacar. A linha pontilhada mostra a direção.","A primeira bola que alguém encaçapar define os grupos: lisas (1 a 7) ou listradas (9 a 15). Encaçapou uma bola do seu grupo, joga de novo.","Falta: a branca cair, não tocar em nenhuma bola ou tocar primeiro numa bola do rival.","Quem faz falta perde a vez e a menor bola do adversário sai da mesa (depois que os grupos foram definidos).","Encaçape todas as bolas do seu grupo e depois a 8 para vencer. Se a 8 cair antes da hora, você perde."],
  truco:['Truco paulista, você contra um rival. Baralho de 40 cartas (sem 8, 9 e 10).','Ordem das cartas, da mais fraca para a mais forte: 4, 5, 6, 7, Q, J, K, A, 2, 3.','A carta virada é a "vira". A manilha é a carta logo acima dela e vence todas. Entre manilhas: Pica-fumo (♦) < Espadilha (♠) < Copas (♥) < Zap (♣).','Cada um tem 3 cartas. Quem fizer 2 rodadas leva a mão. Empatou a 1ª rodada, quem fizer a 2ª leva. Se a 1ª teve vencedor e depois empatou, leva quem fez a 1ª.','A mão vale 1 ponto. No seu turno você pode pedir TRUCO (3), e depois SEIS, NOVE e DOZE. Quem recebe pode aceitar, correr ou aumentar.','Mão de onze: quem chega a 11 vê as cartas e decide jogar (vale 3) ou correr. Com os dois em 11, é a mão de ferro, jogada às cegas.','Ganha quem fizer 12 pontos primeiro.'],
  zigzag:["Antes de começar, escolha a cor da bolinha.","A bola anda sozinha por um caminho em zigue-zague e cada toque na tela troca a direção dela.","Se a bola sair do caminho, ela cai e o jogo acaba.","Cada toque vale 1 ponto e cada estrela vale +2. A bola fica mais rápida conforme você pontua."],
  vidro:["Você avança sozinho por um corredor. Toque na tela para lançar uma bola na direção do toque.","Cada bola quebra só um vidro: mire bem em cada um.","Bater num vidro custa 10 bolas. Acerte os cristais azuis para ganhar +3 bolas.","O jogo acaba quando as bolas acabam. Os pontos são os metros que você avançou."],
  voo:['Toque na tela para voar para cima. Sem tocar, o herói cai.','Passe pelos vãos entre as torres sem encostar nelas nem no chão.','Cada torre que você passa vale 1 ponto.','Depois de 15 torres, a fase muda para o fundo do mar.'],
  pulo:['O herói pula sozinho ao cair numa plataforma.','Segure ◀ ou ▶ para mover para os lados. Saindo por um lado da tela, ele volta pelo outro.','Plataformas azuis se mexem; as marrons quebram depois de um pulo.','Pegue estrelas para ganhar +20 pontos.','Se cair abaixo da tela, o jogo acaba.'],
  arco:["Duelo de arco e flecha contra o adversário, no sistema de sets: cada um atira 3 flechas por set, alternando.","Segure o dedo na tela para mirar. Mexa o dedo para ajustar a mira e solte para atirar. Se segurar muito tempo, o braço cansa e a mira treme mais.","Olhe o vento: ele empurra a flecha para o lado indicado. Compense mirando para o lado contrário.","O alvo tem 10 anéis: do 10 (centro amarelo) ao 1 (borda branca). O centro do 10 é o X.","Quem somar mais pontos no set ganha 2 pontos de set; empate dá 1 para cada. Vence quem chegar a 6 pontos de set.","Se ficar 5 a 5, há desempate com uma flecha para cada: vence a mais perto do centro."],
- golfe:["Minigolfe de 6 buracos contra o adversário, cada um na sua vez.","Arraste para trás e solte para tacar: quanto mais longe arrastar, mais forte.","Paredes e para-choques fazem a bola quicar. A areia freia a bola. Cair na água custa 1 tacada e a bola volta para onde estava.","As bolas podem se bater. A sua é branca; a do adversário, amarela.","O máximo é 8 tacadas por buraco. Ganha quem fizer menos tacadas no total."],
+ golfe:["Minigolfe de 6 buracos contra o adversário, cada um na sua vez.","Arraste o dedo em qualquer lugar da tela, no sentido contrário da tacada: quanto mais arrastar, mais forte. Solte para tacar.","Paredes e para-choques fazem a bola quicar. A areia freia a bola. Cair na água custa 1 tacada e a bola volta para onde estava.","As bolas podem se bater. A sua é branca; a do adversário, amarela.","O máximo é 8 tacadas por buraco. Ganha quem fizer menos tacadas no total."],
  basquete:["Escolha um dos 30 times da NBA.","Deslize o dedo para cima para arremessar: a força do deslize define a altura e o lado define a direção.","Cada cesta vale 2 pontos e dá +1 segundo. Três cestas seguidas deixam você em chamas: as cestas passam a valer 3.","A partir de 10 pontos a cesta começa a se mexer de um lado para o outro, cada vez mais rápido. A partir de 40 pontos o aro fica menor.","O jogo dura 60 segundos."],
- pontos:["Arraste o dedo ligando pontos vizinhos (para os lados ou para cima e para baixo) da mesma cor.","Para desfazer, volte o dedo pelo caminho.","Ao soltar, os pontos ligados somem e caem pontos novos.","Feche um quadrado com a linha para limpar todos os pontos daquela cor (vale o dobro).","Você tem 30 jogadas. Cada ponto removido vale 1 ponto."],
+ pontos:["Cada cor aparece em 2 pontos. Ligue os pares da mesma cor arrastando o dedo pelos quadrados.","As linhas não podem se cruzar. Se passar por cima de outra linha, ela é cortada.","Para vencer, ligue todos os pares e preencha todos os quadrados do tabuleiro.","Desfazer volta o último traço, Reiniciar limpa o nível e Dica mostra o caminho certo de uma cor (você ganha 1 dica a cada nível).","Os níveis vão ficando maiores: 5x5, 6x6, 7x7 e 8x8. Seu progresso fica salvo."],
  poker:["Texas Hold'em entre você e o adversário. Cada um começa com 1000 fichas.","Cada um recebe 2 cartas fechadas. Na mesa saem 5 cartas comunitárias: 3 no flop, 1 no turn e 1 no river.","Antes de cada mão há as apostas obrigatórias (blinds). Quem tem o botão D paga o small blind e fala primeiro antes do flop; depois do flop, fala por último. Os blinds sobem a cada 6 mãos.","Em cada rodada de apostas você pode Desistir, Passar (se ninguém apostou), Pagar a aposta ou Aumentar (mínimo, meio pote, pote ou all-in).","Se ninguém desistir, vence a melhor mão de 5 cartas usando as suas 2 e as 5 da mesa. Ordem: carta alta, um par, dois pares, trinca, sequência, flush, full house, quadra e straight flush.","Vence quem ganhar todas as fichas do adversário."]};
 let introId='';
 function intro(id){const gm=GAMES.find(x=>x.id===id);introId=id;cancelAnimationFrame(hubRaf);
@@ -442,10 +442,10 @@ function Voo(){
 /* ---------- Grande Prêmio (corrida de kart com voltas) ---------- */
 function Corrida(){
  const h=HEROES[sel],sz=()=>Math.min(W/400,H/700,1.3);
- const CP=[[0,0],[700,-120],[1250,120],[1420,650],[1080,1050],[640,920],[420,1320],[-120,1420],[-480,1020],[-560,420],[-300,120]];
+ const CP=[[0,0],[700,-120],[1250,120],[1420,650],[1080,1050],[640,920],[420,1320],[-120,1420],[-480,1020],[-560,420],[-300,120]].map(([x,y])=>[x*1.4,y*1.4]);
  const pts=[],n=CP.length,cr=(a,b,c,d,t)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
  for(let i=0;i<n;i++){const p0=CP[(i-1+n)%n],p1=CP[i],p2=CP[(i+1)%n],p3=CP[(i+2)%n];for(let k=0;k<30;k++){const t=k/30;pts.push([cr(p0[0],p1[0],p2[0],p3[0],t),cr(p0[1],p1[1],p2[1],p3[1],t)])}}
- const N=pts.length,RW=170,LAPS=3;
+ const N=pts.length,RW=200;let LAPS=3;
  const path=new Path2D();pts.forEach((p,i)=>i?path.lineTo(p[0],p[1]):path.moveTo(p[0],p[1]));path.closePath();
  const ang=i=>{const a=pts[i%N],b=pts[(i+1)%N];return Math.atan2(b[0]-a[0],-(b[1]-a[1]))};
  const at=(i,o)=>{const a=ang(i),p=pts[i%N];return[p[0]+Math.cos(a)*o,p[1]+Math.sin(a)*o]};
@@ -468,21 +468,22 @@ function Corrida(){
   for(const t of trees){m.fillStyle='#00000030';m.beginPath();m.ellipse(t.x+10,t.y+12,t.r,t.r*.9,0,0,7);m.fill();m.fillStyle='#6b3d1a';m.fillRect(t.x-4,t.y,8,t.r*.6);
    m.fillStyle='#1f7a43';m.beginPath();m.arc(t.x,t.y,t.r,0,7);m.fill();m.fillStyle='#2e9a55';m.beginPath();m.arc(t.x-t.r*.25,t.y-t.r*.25,t.r*.6,0,7);m.fill();m.fillStyle='#4fd18a';m.beginPath();m.arc(t.x-t.r*.4,t.y-t.r*.4,t.r*.25,0,7);m.fill()}}
  const rivals=HEROES.filter(x=>x!==h).sort(()=>Math.random()-.5).slice(0,4);
- const K=[h,...rivals].map((hh,i)=>{const idx=(N-5-Math.floor(i/2)*7)%N,[x,y]=at(idx,(i%2?1:-1)*38);return{h:hh,x,y,a:ang(idx),v:0,idx,lap:-1,ai:i>0,off:(Math.random()-.5)*70,skill:.98+Math.random()*.06,item:null,itemT:3,kx:0,ky:0,bt:0,wob:0,boost:0,spin:0,fin:0}});
+ const K=[h,...rivals].map((hh,i)=>{const idx=(N-5-Math.floor(i/2)*6)%N,[x,y]=at(idx,(i%2?1:-1)*55);return{h:hh,x,y,a:ang(idx),v:0,idx,lap:-1,ai:i>0,off:(Math.random()-.5)*70,skill:.98+Math.random()*.06,item:null,itemT:3,kx:0,ky:0,bt:0,wob:0,boost:0,spin:0,fin:0}});
  const boxes=[];for(const f of[.18,.43,.68,.9])for(const o of[-50,0,50]){const[x,y]=at(Math.floor(N*f),o);boxes.push({x,y,t:0})}
- const R={t:-3,oils:[],touch:0,fx:[],place:0,endT:0};
+ const R={t:-3,oils:[],touch:0,fx:[],place:0,endT:0,menu:true};
+ const lapBtns=()=>{const w=Math.min(W-40,320),x=(W-w)/2;return[{x,y:H*.36,w,h:84,n:3},{x,y:H*.36+104,w,h:84,n:5}]};
  const prog=k=>k.lap*N+k.idx;
  const near=k=>{let bi=k.idx,bd=1e18;for(let d=-25;d<=25;d++){const i=(k.idx+d+N)%N,dx=pts[i][0]-k.x,dy=pts[i][1]-k.y,q=dx*dx+dy*dy;if(q<bd){bd=q;bi=i}}
   if(bd>RW*RW*1.2){for(let d=-N/3|0;d<=N/3;d++){const i=(k.idx+d+N)%N,dx=pts[i][0]-k.x,dy=pts[i][1]-k.y,q=dx*dx+dy*dy;if(q<bd){bd=q;bi=i}}}return[bi,Math.sqrt(bd)]};
  function use(k){if(!k.item)return;if(k.item==='turbo')k.boost=1.6;else R.oils.push({x:k.x-Math.sin(k.a)*46,y:k.y+Math.cos(k.a)*46});k.item=null;k.itemT=1+Math.random()*4}
  function order(){return[...K].sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:prog(b)-prog(a))}
  const mm={w:96,sc:96/Math.max(bx[1]-bx[0],by[1]-by[0])};
- return{hint:'Segure as setas para fazer as curvas. Pegue as caixas ? e use o Item!',
+ return{hint:'',
  press(k){if(k==='item'&&R.t>0)use(K[0])},
  key(k){if(k===' '||k==='x')use(K[0])},
- down(x){R.touch=x<W/2?-1:1},up(){R.touch=0},
+ down(x,y){if(R.menu){for(const m of lapBtns())if(x>m.x&&x<m.x+m.w&&y>m.y&&y<m.y+m.h){LAPS=m.n;R.menu=false;R.t=-3}return}R.touch=x<W/2?-1:1},up(){R.touch=0},
  update(dt){
-  R.t+=dt;if(R.t<0)return;
+  if(R.menu)return;R.t+=dt;if(R.t<0)return;
   for(const k of K){
    const[ni,dist]=near(k),d=ni-k.idx;if(d<-N/2)k.lap++;else if(d>N/2)k.lap--;k.idx=ni;
    const off=dist>RW/2+6;let steer=0;
@@ -528,6 +529,7 @@ function Corrida(){
   // item
   if(P.item){rr(g,12,64,92,34,12,'#ffd23f');g.font=font(18);g.textAlign='center';g.fillStyle=OUT;g.fillText(P.item==='turbo'?'Turbo':'Óleo',58,87)}
   const itb=$('#itb');itb.textContent=P.item?(P.item==='turbo'?'Turbo':'Óleo'):'Item';itb.classList.toggle('on',!!P.item);
+  if(R.menu){g.fillStyle='#1b1240cc';g.fillRect(0,0,W,H);label('Grande Prêmio',W/2,H*.24,36,'#ffd23f');label('Quantas voltas?',W/2,H*.24+36,20,'#fff');for(const m of lapBtns()){g.lineWidth=3;g.strokeStyle=OUT;rr(g,m.x,m.y,m.w,m.h,20,m.n===3?'#3a86ff':'#ef3b55');label(m.n+' voltas',m.x+m.w/2,m.y+52,28,'#fff')}$('#score').textContent='';$('#extra').textContent='';return}
   if(R.t<.8)label(R.t<-2?'3':R.t<-1?'2':R.t<0?'1':'Já!',W/2,H*.35,72,'#ffd23f');
   if(R.place)label(R.place+'º lugar!',W/2,H*.35,52,'#ffd23f');
   const pos=order().indexOf(P)+1;
@@ -706,7 +708,7 @@ function Sinuca(){
  const toT=(x,y)=>{const G=geo();return[(x-G.x0)/G.Tw,(y-G.y0)/G.Tw]};
  return{_s:S,hint:'',
  down(x,y){if(S.state==='cor'){const bw=(W-48)/2;FELTS.forEach((f,i)=>{const bx=16+(i%2)*(bw+16),by=170+Math.floor(i/2)*110;if(x>bx&&x<bx+bw&&y>by&&y<by+94){felt=f[1];try{localStorage.setItem('lt_mesa',felt)}catch(e){}S.state='aim';S.msg='Sua vez!';S.msgT=1.5}});return}if(S.state!=='aim')return;S.drag={x0:x,y0:y,x,y}},
- move(x,y){if(!S.drag)return;S.drag.x=x;S.drag.y=y;const[tx,ty]=toT(x,y),c=cue();S.aimA=Math.atan2(c.y-ty,c.x-tx);S.pow=Math.min(1,Math.hypot(x-S.drag.x0,y-S.drag.y0)/(geo().Tw*.7))},
+ move(x,y){if(!S.drag)return;S.drag.x=x;S.drag.y=y;const dx=S.drag.x0-x,dy=S.drag.y0-y,L=Math.hypot(dx,dy);if(L>6)S.aimA=Math.atan2(dy,dx);S.pow=Math.min(1,L/(Math.min(W,H)*.4))},
  up(x,y){if(!S.drag)return;this.move(x,y);S.drag=null;if(S.pow>.04)shoot(S.aimA,S.pow);S.pow=0},
  update(dt){S.t+=dt;S.msgT-=dt;if(S.state==='cor')return;
   if(S.state==='roll'){for(let i=0;i<8;i++)step(dt/8);if(B.every(b=>b.in||Math.hypot(b.vx,b.vy)<.004)){for(const b of B){b.vx=b.vy=0}resolve()}}
@@ -785,7 +787,7 @@ function Botao(){
    S.msg=S.me[0]+' x '+S.cpu[0];S.msg2='Arraste um botão para trás e solte para chutar';S.msgT=3;setup('p');return}
   if(S.state!=='aim')return;const[fx,fy]=toF(x,y);let bd=1e9,pick=null;for(const d of D)if(d.team==='p'&&!d.gk){const q=Math.hypot(d.x-fx,d.y-fy);if(q<bd){bd=q;pick=d}}
   if(pick&&bd<RD*2.6)S.drag={d:pick,x,y,p:0,a:0}},
- move(x,y){if(!S.drag)return;const G=geo(),d=S.drag.d,dx=G.x0+d.x*G.Fw-x,dy=G.y0+d.y*G.Fw-y;S.drag.a=Math.atan2(dy,dx);S.drag.p=Math.min(1,Math.hypot(dx,dy)/(G.Fw*.4));S.drag.x=x;S.drag.y=y},
+ move(x,y){if(!S.drag)return;const G=geo(),d=S.drag.d,dx=G.x0+d.x*G.Fw-x,dy=G.y0+d.y*G.Fw-y;S.drag.a=Math.atan2(dy,dx);S.drag.p=Math.min(1,Math.hypot(dx,dy)/(Math.min(W,H)*.3));S.drag.x=x;S.drag.y=y},
  up(x,y){if(!S.drag)return;this.move(x,y);const dr=S.drag;S.drag=null;if(dr.p>.05)shoot(dr.d,Math.cos(dr.a),Math.sin(dr.a),dr.p)},
  update(dt){S.t+=dt;S.msgT-=dt;
   if(S.state==='pick'||S.state==='mode')return;
@@ -1028,7 +1030,7 @@ function Zigzag(){
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(i,j,false);
  function gen(target){while(Z.path.length<target){if(Z.run<=0){Z.gd=1-Z.gd;Z.run=1+Math.floor(Math.random()*4)}if(Z.gd===0)Z.li++;else Z.lj++;add(Z.li,Z.lj,Z.path.length>14&&Math.random()<.13);Z.run--}}
  gen(60);
- const geo=()=>{const tw=Math.min(W*.2,86);return{tw,th:tw/2,dep:tw*.55}};
+ const geo=()=>{const tw=Math.min(W*.13,56);return{tw,th:tw/2,dep:tw*.55}};
  const hue=()=>(200+Z.score*4)%360;
  return{hint:'',
  down(x,y){if(Z.state==='ready'){for(const q of sw())if(Math.hypot(x-q.x,y-q.y)<q.r+6){bc=q.c;try{localStorage.setItem('lt_zzcor',bc)}catch(e){}return}Z.state='run';return}if(Z.state==='run'){Z.dir=1-Z.dir;Z.score++}},
@@ -1069,10 +1071,10 @@ function Zigzag(){
 let arcoStreak=0;
 function Arco(){
  const A={state:'aim',set:1,sp:[0,0],cur:{p:[],c:[]},turn:'p',hold:0,aiming:false,rx:0,ry:0,lx:0,ly:0,wind:0,arrow:null,hits:[],msg:'1º set',msgT:1.6,t:0,cpuT:0,off:false,wait:0};
- const geo=()=>{const R=Math.min(W*.36,H*.2,170);return{R,cx:W/2,cy:H*.34}};
+ const geo=()=>{const R=Math.min(W*.19,H*.1,90);return{R,cx:W/2,cy:H*.32}};
  const newWind=()=>{A.wind=Math.round((Math.random()*2-1)*(3+Math.min(4,A.set)))};newWind();
  const ringOf=(x,y)=>{const G=geo(),d=Math.hypot(x-G.cx,y-G.cy)/G.R;if(d>1)return{v:0,x:false};return{v:Math.max(1,10-Math.floor(d*10)),x:d<.05}};
- const sway=()=>{const G=geo(),a=G.R*(.05+Math.max(0,A.hold-1.5)*.05);return[a*Math.sin(A.t*1.7)+a*.6*Math.sin(A.t*2.9+1),a*.8*Math.sin(A.t*2.1+2)+a*.5*Math.sin(A.t*3.7)]};
+ const sway=()=>{const G=geo(),a=G.R*(.08+Math.max(0,A.hold-1.5)*.07);return[a*Math.sin(A.t*1.7)+a*.6*Math.sin(A.t*2.9+1),a*.8*Math.sin(A.t*2.1+2)+a*.5*Math.sin(A.t*3.7)]};
  function shoot(who,x,y){const G=geo();A.arrow={who,x0:W/2,y0:H*.9,x,y,t:0};A.state='fly'}
  function land(){const a=A.arrow,r=ringOf(a.x,a.y);A.hits.push({x:a.x,y:a.y,who:a.who});
   if(A.off){A.cur[a.who].push({v:r.v,d:Math.hypot(a.x-geo().cx,a.y-geo().cy)})}else A.cur[a.who].push(r.v);
@@ -1096,7 +1098,7 @@ function Arco(){
  update(dt){A.t+=dt;A.msgT-=dt;if(A.aiming)A.hold+=dt;
   if(A.state==='fly'){A.arrow.t+=dt/.6;if(A.arrow.t>=1)land()}
   else if(A.state==='wait'){A.wait-=dt;if(A.wait<=0)next()}
-  else if(A.state==='cpu'){A.cpuT-=dt;if(A.cpuT<=0){const G=geo(),sg=G.R*Math.max(.055,.1-arcoStreak*.008),gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*sg;shoot('c',G.cx+gs()+A.wind*G.R*.035*.15,G.cy+gs())}}},
+  else if(A.state==='cpu'){A.cpuT-=dt;if(A.cpuT<=0){const G=geo(),sg=G.R*Math.max(.07,.12-arcoStreak*.008),gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*sg;shoot('c',G.cx+gs()+A.wind*G.R*.035*.15,G.cy+gs())}}},
  draw(){const G=geo();
   const sky=g.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,'#5fc8ff');sky.addColorStop(1,'#d8f3ff');g.fillStyle=sky;g.fillRect(0,0,W,H);
   g.fillStyle='#7cc47a';g.beginPath();g.moveTo(0,H*.5);for(let x=0;x<=W;x+=20)g.lineTo(x,H*.48-Math.sin(x/60)*10-Math.sin(x/23)*4);g.lineTo(W,H*.55);g.lineTo(0,H*.55);g.fill();
@@ -1164,9 +1166,9 @@ function Golfe(){
   if(B.p.in&&B.c.in){S.st.p.push(B.p.n);S.st.c.push(B.c.n);S.msg=`Buraco ${S.hole+1}: você ${B.p.n} x ${B.c.n}`;S.msgT=2.2;S.state='holeend';S.wait=2.4;return}
   const o=S.shot==='p'?'c':'p';S.turn=B[o].in?S.shot:o;S.state=S.turn==='p'?'aim':'cpu';S.cpuT=1}
  const tot=w=>S.st[w].reduce((a,b)=>a+b,0);
- return{_s:S,hint:'Arraste para trás e solte para tacar. Menos tacadas vence!',
+ return{_s:S,hint:'Arraste em qualquer lugar da tela, no sentido contrário da tacada, e solte',
  down(x,y){if(S.state!=='aim')return;S.drag={x,y,x0:x,y0:y,a:0,p:0}},
- move(x,y){if(!S.drag)return;const G=geo(),b=S.balls.p,bx=G.x0+b.x*G.Fw,by=G.y0+b.y*G.Fw;S.drag.a=Math.atan2(by-y,bx-x);S.drag.p=Math.min(1,Math.hypot(x-S.drag.x0,y-S.drag.y0)/(G.Fw*.55))},
+ move(x,y){if(!S.drag)return;const dx=S.drag.x0-x,dy=S.drag.y0-y,L=Math.hypot(dx,dy);if(L>6)S.drag.a=Math.atan2(dy,dx);S.drag.p=Math.min(1,L/(Math.min(W,H)*.4))},
  up(x,y){if(!S.drag)return;this.move(x,y);const d=S.drag;S.drag=null;if(d.p>.04)hit('p',d.a,.4+d.p*2.9)},
  update(dt){S.t+=dt;S.msgT-=dt;const h=Hh(),B=S.balls;
   if(S.state==='roll'){for(let k=0;k<4;k++){stepBall(B.p,h,dt/4,B.c);stepBall(B.c,h,dt/4,null)}
@@ -1202,7 +1204,7 @@ function Basquete(){
  const geo=()=>{const rim=Math.min(W*.11,46);return{rim,hy:H*.3,by:H*.82}};
  const hoopX=()=>{const amp=B.score<10?0:Math.min(W*.32,(B.score-8)*5),spd=.8+Math.min(1.6,B.score*.02);return W/2+amp*Math.sin(B.t*spd)};
  const rimR=()=>geo().rim*(B.score>=40?.85:1);
- function shoot(dx,dy,dt){const G=geo();if(dy>-40)return;const sp=Math.min(1.6,Math.max(.4,(-dy)/(H*.35)))*(.85+Math.min(.3,.12/Math.max(.05,dt)));B.ball={x:W/2,y:G.by,vx:dx*1.25,vy:-sp*H*1.25,t:0,z:0,done:false,res:null}}
+ function shoot(dx,dy,dt){const G=geo();if(dy>-30)return;const h=G.by-G.hy,p=Math.min(1,(-dy)/(H*.4)),apex=Math.min(G.by-70,h*(.75+p*.75)),gg=H*1.6,vy0=Math.sqrt(2*gg*apex),tc=vy0/gg+Math.sqrt(Math.max(0,2*(apex-h))/gg);B.ball={x:W/2,y:G.by,vx:dx*1.6/Math.max(.5,tc),vy:-vy0,t:0,z:0,done:false,res:null}}
  return{_s:B,hint:'',
  down(x,y){if(B.state==='pick'){const cols=5,tw=(W-20)/cols,th=Math.min(84,(H-150)/6),c=Math.floor((x-10)/tw),r=Math.floor((y-112)/th);if(c<0||c>=cols||r<0||r>5)return;B.team=NBA[r*cols+c];B.state='play';B.msg='Valendo! 60 segundos';B.msgT=1.6;return}
   if(B.ball)return;B.sx=x;B.sy=y;B.st=performance.now()},
@@ -1216,7 +1218,9 @@ function Basquete(){
    if(off<r*.62){B.streak++;const pts=B.streak>=3?3:2;B.score+=pts;B.time+=1;b.res='in';B.fx.push({x:hx,y:G.hy-30,t:1,txt:(off<r*.25?'Chuá! ':'')+'+'+pts});if(B.streak===3){B.msg='Em chamas! Cestas valem 3';B.msgT=1.6}b.vx*=.2}
    else if(off<r*1.05){b.vx=(b.x<hx?-1:1)*(120+Math.random()*120);b.vy*=-.35;b.res='aro';B.streak=0}
    else{b.res='fora';B.streak=0}}
-  if(b.y>H+60||b.x<-80||b.x>W+80||b.t>3)B.ball=null},
+  const BR=Math.min(W*.075,30)*.6;if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.6}if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.6}if(b.y<BR){b.y=BR;b.vy=Math.abs(b.vy)*.5}
+  if(b.y>H*.93&&b.vy>0){b.y=H*.93;b.vy*=-.45;b.vx*=.7}
+  if(b.t>2.6)B.ball=null},
  draw(){g.fillStyle='#1b1240';g.fillRect(0,0,W,H);
   if(B.state==='pick'){label('Escolha seu time da NBA',W/2,92,24,'#ffd23f');const cols=5,tw=(W-20)/cols,th=Math.min(84,(H-150)/6);
    NBA.forEach((t,i)=>{const x=10+(i%cols)*tw,y=112+Math.floor(i/cols)*th;g.fillStyle='#2c1d63';g.beginPath();g.roundRect(x+3,y+3,tw-6,th-6,12);g.fill();g.lineWidth=3;g.strokeStyle=t[3];ell(g,x+tw/2,y+th*.38,Math.min(tw,th)*.22,Math.min(tw,th)*.22,t[2]);g.font=`800 ${Math.min(11,tw/7)}px Nunito,sans-serif`;g.textAlign='center';g.fillStyle='#fff';g.fillText(t[0],x+tw/2,y+th*.8)});
@@ -1244,39 +1248,56 @@ function Basquete(){
  }};
 }
 
-/* ---------- Ligue os pontos ---------- */
+/* ---------- Ligue os pontos (estilo Flow) ---------- */
+let flowLevel=1;try{flowLevel=+localStorage.getItem('lt_flow')||1}catch(e){}
 function Pontos(){
- const N=6,COLS=['#ff3b30','#ffcc00','#34c759','#3a86ff','#af52de'];
- const P={grid:[],path:[],sq:false,moves:30,score:0,t:0,fx:[],drag:false,fall:[]};
- const rnd=()=>Math.floor(Math.random()*COLS.length);
- for(let c=0;c<N;c++){P.grid[c]=[];for(let r=0;r<N;r++)P.grid[c][r]={k:rnd(),off:0}}
- const geo=()=>{const sz=Math.min(W-40,H-260),cell=sz/N;return{sz,cell,x0:(W-sz)/2,y0:Math.max(140,(H-sz)/2)}};
- const cellAt=(x,y)=>{const G=geo(),c=Math.floor((x-G.x0)/G.cell),r=Math.floor((y-G.y0)/G.cell);if(c<0||r<0||c>=N||r>=N)return null;const cx=G.x0+(c+.5)*G.cell,cy=G.y0+(r+.5)*G.cell;return Math.hypot(x-cx,y-cy)<G.cell*.45?[c,r]:null};
- const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
- function add(cr){const p=P.path;if(!cr)return;if(!p.length){p.push(cr);return}const last=p[p.length-1];if(same(last,cr))return;
-  if(p.length>1&&same(p[p.length-2],cr)){p.pop();P.sq=false;return}
-  if(Math.abs(last[0]-cr[0])+Math.abs(last[1]-cr[1])!==1)return;if(P.grid[cr[0]][cr[1]].k!==P.grid[p[0][0]][p[0][1]].k)return;
-  if(p.some(q=>same(q,cr))){if(!P.sq){P.sq=true;p.push(cr)}return}if(P.sq)return;p.push(cr)}
- function release(){const p=P.path;if(p.length<2){P.path=[];P.sq=false;return}const k=P.grid[p[0][0]][p[0][1]].k;let rm=[];
-  if(P.sq){for(let c=0;c<N;c++)for(let r=0;r<N;r++)if(P.grid[c][r].k===k)rm.push([c,r])}else rm=p.slice();
-  const G=geo();rm.forEach(([c,r])=>P.fx.push({x:G.x0+(c+.5)*G.cell,y:G.y0+(r+.5)*G.cell,k,t:.4}));
-  const pts=rm.length*(P.sq?2:1);P.score+=pts;P.moves--;
-  for(let c=0;c<N;c++){const old=P.grid[c],keepR=[];for(let r=0;r<N;r++)if(!rm.some(q=>q[0]===c&&q[1]===r))keepR.push(r);const miss=N-keepR.length;if(!miss)continue;const nc=[];for(let i=0;i<miss;i++)nc.push({k:rnd(),off:miss*G.cell});keepR.forEach((r,i)=>{const d=old[r];d.off=(miss+i-r)*G.cell+(d.off||0);nc.push(d)});P.grid[c]=nc}
-  P.path=[];P.sq=false;
-  if(P.moves<=0)setTimeout(()=>end(P.score,'Fim das jogadas!',`Você fez ${P.score} pontos.`),600)}
- return{hint:'',
- down(x,y){if(P.moves<=0)return;P.drag=true;P.path=[];P.sq=false;add(cellAt(x,y))},
- move(x,y){if(P.drag)add(cellAt(x,y))},
- up(){if(!P.drag)return;P.drag=false;release()},
- update(dt){P.t+=dt;for(let c=0;c<N;c++)for(const d of P.grid[c])if(d.off>0)d.off=Math.max(0,d.off-dt*900);for(const f of P.fx)f.t-=dt;P.fx=P.fx.filter(f=>f.t>0)},
- draw(){const G=geo();g.fillStyle='#f5f3ee';g.fillRect(0,0,W,H);
-  const p=P.path,k=p.length?P.grid[p[0][0]][p[0][1]].k:0;
-  if(P.sq){g.fillStyle=COLS[k]+'22';g.fillRect(0,0,W,H)}
-  if(p.length>1){g.strokeStyle=COLS[k];g.lineWidth=G.cell*.16;g.lineCap='round';g.lineJoin='round';g.beginPath();p.forEach(([c,r],i)=>{const x=G.x0+(c+.5)*G.cell,y=G.y0+(r+.5)*G.cell;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
-  for(let c=0;c<N;c++)for(let r=0;r<N;r++){const d=P.grid[c][r],x=G.x0+(c+.5)*G.cell,y=G.y0+(r+.5)*G.cell-d.off,sel=p.some(q=>q[0]===c&&q[1]===r)||(P.sq&&d.k===k);
-   g.fillStyle=COLS[d.k];g.beginPath();g.arc(x,y,G.cell*(sel?.26:.22),0,7);g.fill();if(sel){g.strokeStyle=COLS[d.k]+'66';g.lineWidth=4;g.beginPath();g.arc(x,y,G.cell*.34,0,7);g.stroke()}}
-  for(const f of P.fx){g.globalAlpha=f.t/.4;g.strokeStyle=COLS[f.k];g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,G.cell*(.5-f.t*.6),0,7);g.stroke()}g.globalAlpha=1;
-  g.font=font(30);g.textAlign='center';g.fillStyle='#1b1240';g.fillText(P.moves,W*.3,108);g.fillText(P.score,W*.7,108);g.font=font(13);g.fillStyle='#777';g.fillText('jogadas',W*.3,126);g.fillText('pontos',W*.7,126);
+ const COLS=['#ff3b30','#ffd60a','#34c759','#3a86ff','#ff9500','#32d7f0','#ff2d92','#af52de','#f2f2f7','#8b5a2b'];
+ const F={lvl:flowLevel,n:5,dots:[],sol:[],paths:[],own:[],cur:-1,hist:[],hints:3,won:false,t:0,msg:'',msgT:0,wonT:0};
+ function gen(n){let p=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)p.push(r%2?[n-1-c,r]:[c,r]);
+  const idx=new Map(),key=q=>q[0]+','+q[1];
+  for(let it=0;it<n*n*40;it++){if(Math.random()<.5)p.reverse();const e=p[p.length-1],nb=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[e[0]+d[0],e[1]+d[1]]).filter(q=>q[0]>=0&&q[1]>=0&&q[0]<n&&q[1]<n);
+   const q=nb[Math.floor(Math.random()*nb.length)];const j=p.findIndex(x=>x[0]===q[0]&&x[1]===q[1]);if(j===p.length-2)continue;const tail=p.slice(j+1).reverse();p=p.slice(0,j+1).concat(tail)}
+  const k=Math.min(COLS.length,Math.max(n-1,Math.round(n*n/5.5)));const segs=[];let i=0,left=p.length;
+  for(let s=0;s<k;s++){const rem=k-s,minL=3,maxL=left-(rem-1)*3;let L=s===k-1?left:Math.max(minL,Math.min(maxL,Math.round(left/rem+(Math.random()-.5)*3)));segs.push(p.slice(i,i+L));i+=L;left-=L}
+  return segs.filter(sg=>sg.length>=2)}
+ function load(){F.n=F.lvl<=4?5:F.lvl<=10?6:F.lvl<=18?7:8;F.sol=gen(F.n);F.dots=F.sol.map(sg=>[sg[0],sg[sg.length-1]]);F.paths=F.sol.map(()=>[]);F.hist=[];F.won=false;F.cur=-1;rebuild();F.msg=`Nível ${F.lvl}`;F.msgT=1.4}
+ function rebuild(){F.own=[];for(let x=0;x<F.n;x++){F.own[x]=[];for(let y=0;y<F.n;y++)F.own[x][y]=-1}F.paths.forEach((p,c)=>p.forEach(q=>F.own[q[0]][q[1]]=c))}
+ const dotAt=(x,y)=>{for(let c=0;c<F.dots.length;c++)for(const d of F.dots[c])if(d[0]===x&&d[1]===y)return c;return -1};
+ const done=c=>{const p=F.paths[c];if(p.length<2)return false;const a=p[0],b=p[p.length-1],D=F.dots[c];return(a+''===D[0]+''&&b+''===D[1]+'')||(a+''===D[1]+''&&b+''===D[0]+'')};
+ const snap=()=>F.hist.push(F.paths.map(p=>p.map(q=>[...q])));
+ const geo=()=>{const sz=Math.min(W-28,H-290),cell=sz/F.n;return{sz,cell,x0:(W-sz)/2,y0:Math.max(150,(H-sz)/2-10)}};
+ const cellAt=(x,y)=>{const G=geo(),c=Math.floor((x-G.x0)/G.cell),r=Math.floor((y-G.y0)/G.cell);return c<0||r<0||c>=F.n||r>=F.n?null:[c,r]};
+ function cutAt(c,q){const p=F.paths[c],i=p.findIndex(z=>z[0]===q[0]&&z[1]===q[1]);if(i>=0)F.paths[c]=p.slice(0,i)}
+ function step(q){const c=F.cur;if(c<0)return;const p=F.paths[c],h=p[p.length-1];if(!h)return;if(Math.abs(h[0]-q[0])+Math.abs(h[1]-q[1])!==1)return;
+  const bi=p.findIndex(z=>z[0]===q[0]&&z[1]===q[1]);if(bi>=0){F.paths[c]=p.slice(0,bi+1);rebuild();return}
+  if(done(c))return;const d=dotAt(q[0],q[1]);if(d>=0&&d!==c)return;
+  const o=F.own[q[0]][q[1]];if(o>=0&&o!==c)cutAt(o,q);p.push(q);rebuild()}
+ function moveTo(q){const c=F.cur;if(c<0||!q)return;let guard=0;while(guard++<20){const p=F.paths[c],h=p[p.length-1];if(!h||(h[0]===q[0]&&h[1]===q[1]))return;const dx=q[0]-h[0],dy=q[1]-h[1],nx=Math.abs(dx)>=Math.abs(dy)?[h[0]+Math.sign(dx),h[1]]:[h[0],h[1]+Math.sign(dy)];const before=p.length;step(nx);const pa=F.paths[c];if(pa.length===before&&pa[pa.length-1]+''===h+'')return}}
+ function checkWin(){if(F.won)return;if(!F.dots.every((_,c)=>done(c)))return;for(let x=0;x<F.n;x++)for(let y=0;y<F.n;y++)if(F.own[x][y]<0){F.msg='Ligou tudo! Agora preencha todos os quadrados';F.msgT=2;return}
+  F.won=true;F.wonT=1.6;F.msg=`Nível ${F.lvl} completo!`;F.msgT=1.6;if(F.lvl+1>(best.pontos||0)){best.pontos=F.lvl;save()}F.hints=Math.min(5,F.hints+1)}
+ load();
+ const btnsP=()=>{const G=geo(),y=G.y0+G.sz+24,w=Math.min(104,(W-40)/3-8);return[{t:'Desfazer',x:W/2-w*1.5-10,y,w,fn:()=>{if(F.hist.length){F.paths=F.hist.pop();rebuild()}}},{t:'Reiniciar',x:W/2-w/2,y,w,fn:()=>{snap();F.paths=F.sol.map(()=>[]);rebuild()}},{t:`Dica (${F.hints})`,x:W/2+w/2+10,y,w,fn:()=>{if(F.hints<=0)return;const c=F.dots.findIndex((_,k)=>!(done(k)&&F.paths[k].every((q,i)=>q+''===F.sol[k][i]+''||q+''===F.sol[k][F.sol[k].length-1-i]+'')));if(c<0)return;snap();F.hints--;F.paths.forEach((p,k)=>{if(k!==c)for(const q of F.sol[c])cutAt(k,q)});F.paths[c]=F.sol[c].map(q=>[...q]);rebuild();checkWin()}}]};
+ return{_s:F,hint:'',
+ down(x,y){for(const b of btnsP())if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+46){b.fn();return}
+  if(F.won)return;const q=cellAt(x,y);if(!q)return;const d=dotAt(q[0],q[1]);snap();
+  if(d>=0){F.cur=d;F.paths[d]=[q];rebuild();return}
+  const o=F.own[q[0]][q[1]];if(o>=0){F.cur=o;cutAt(o,q);F.paths[o].push(q);rebuild();return}F.hist.pop();F.cur=-1},
+ move(x,y){if(F.cur>=0)moveTo(cellAt(x,y))},
+ up(){if(F.cur<0)return;F.cur=-1;checkWin()},
+ update(dt){F.t+=dt;F.msgT-=dt;if(F.won){F.wonT-=dt;if(F.wonT<=0){F.lvl++;flowLevel=F.lvl;try{localStorage.setItem('lt_flow',F.lvl)}catch(e){}load()}}},
+ draw(){const G=geo(),c=G.cell;
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2d5d8a');bg.addColorStop(1,'#0f2a47');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle='#0b1e33';g.beginPath();g.roundRect(G.x0-6,G.y0-6,G.sz+12,G.sz+12,14);g.fill();
+  for(let x=0;x<F.n;x++)for(let y=0;y<F.n;y++){const o=F.own[x][y];if(o>=0){g.fillStyle=COLS[o]+'40';g.fillRect(G.x0+x*c,G.y0+y*c,c,c)}}
+  g.strokeStyle='#ffffff22';g.lineWidth=1;for(let i=0;i<=F.n;i++){g.beginPath();g.moveTo(G.x0+i*c,G.y0);g.lineTo(G.x0+i*c,G.y0+G.sz);g.moveTo(G.x0,G.y0+i*c);g.lineTo(G.x0+G.sz,G.y0+i*c);g.stroke()}
+  g.lineCap='round';g.lineJoin='round';
+  F.paths.forEach((p,k)=>{if(p.length<2)return;const tr=()=>{g.beginPath();p.forEach((q,i)=>{const X=G.x0+(q[0]+.5)*c,Y=G.y0+(q[1]+.5)*c;i?g.lineTo(X,Y):g.moveTo(X,Y)})};g.strokeStyle=COLS[k]+'55';g.lineWidth=c*.36;tr();g.stroke();g.strokeStyle=COLS[k];g.lineWidth=c*.2;tr();g.stroke();g.strokeStyle='#ffffff99';g.lineWidth=c*.05;tr();g.stroke()});
+  F.dots.forEach((D,k)=>D.forEach(q=>{const X=G.x0+(q[0]+.5)*c,Y=G.y0+(q[1]+.5)*c;g.fillStyle=COLS[k]+'55';g.beginPath();g.arc(X,Y,c*.4,0,7);g.fill();g.fillStyle=COLS[k];g.beginPath();g.arc(X,Y,c*.32,0,7);g.fill();g.fillStyle='#ffffff66';g.beginPath();g.arc(X-c*.1,Y-c*.1,c*.09,0,7);g.fill()}));
+  let filled=0;for(let x=0;x<F.n;x++)for(let y=0;y<F.n;y++)if(F.own[x][y]>=0)filled++;const lig=F.dots.filter((_,k)=>done(k)).length;
+  g.fillStyle='#0b1e33cc';g.beginPath();g.roundRect(W/2-90,66,180,34,17);g.fill();g.font=font(20);g.textAlign='center';g.fillStyle='#fff';g.fillText(`Nível ${F.lvl}`,W/2,90);
+  g.font=font(14);g.fillStyle='#cfe3ff';g.fillText(`${F.n}x${F.n}  ·  ligados ${lig}/${F.dots.length}  ·  preenchido ${Math.round(filled/F.n/F.n*100)}%`,W/2,G.y0-14);
+  for(const b of btnsP()){g.fillStyle='#0b1e33';g.beginPath();g.roundRect(b.x,b.y,b.w,46,14);g.fill();g.strokeStyle=b.t.startsWith('Dica')?'#ffd60a':'#ffffff55';g.lineWidth=2;g.stroke();g.font=font(15);g.textAlign='center';g.fillStyle=b.t.startsWith('Dica')?'#ffd60a':'#fff';g.fillText(b.t,b.x+b.w/2,b.y+29)}
+  if(F.msgT>0)label(F.msg,W/2,G.y0+G.sz/2,Math.min(28,W/F.msg.length*1.8),'#ffd60a');
   $('#score').textContent='';$('#extra').textContent='';
  }};
 }
