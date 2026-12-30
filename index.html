@@ -27,6 +27,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </style></head><body>
 
 <div id="wall"></div>
+<div id="saves" hidden><button id="sclose">‹ Voltar</button><h2>Saves</h2><p style="opacity:.85;margin:0">Cada slot guarda o seu próprio progresso e recordes. Escolha com qual quer jogar, ou apague um para começar do zero.</p><div id="slist"></div></div>
 <main id="hub">
 <style>
 #hub{max-width:760px;margin:0 auto;padding:14px 16px 40px}
@@ -60,6 +61,7 @@ h3{font-size:24px;margin:0 0 10px}
 </style>
 <h1>Liga Turbo</h1>
 <p class="sub">Escolha seu herói e um dos minijogos.</p>
+<button id="savesbtn">💾 Saves · <span id="slotname">Slot 1</span></button>
 <div class="hero"><canvas id="stage"></canvas><div id="who"><h2 id="hn"></h2><p id="hd"></p></div></div>
 <div class="picks" id="picks" role="group" aria-label="Heróis"></div>
 <h3>Minijogos</h3>
@@ -72,6 +74,9 @@ h3{font-size:24px;margin:0 0 10px}
 #intro{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;overflow:auto;background:radial-gradient(circle at 50% 30%,#3b2884,#1b1240 70%);z-index:5}
 #intro[hidden]{display:none}
 #ihome[hidden],#irpanel[hidden]{display:none}
+#savesbtn{background:#0009;border:2px solid #ffd23f;color:#ffd23f;border-radius:999px;padding:8px 16px;font-weight:800;margin:0 0 12px;font-size:15px}
+#saves{position:fixed;inset:0;z-index:50;background:#0d0826f2;overflow:auto;padding:18px 16px 40px}#saves[hidden]{display:none}#saves h2{color:#ffd23f;margin:8px 0 4px;font-size:28px}#saves .sl{background:#2c1d63;border-radius:18px;padding:14px;margin:12px 0;border:2px solid #ffffff22}#saves .sl.cur{border-color:#ffd23f}#saves .sl h3{margin:0 0 6px;font-size:20px}#saves .sl ul{margin:6px 0 10px;padding-left:18px;font-size:14px;opacity:.9}#saves .row{display:flex;gap:8px}#saves .row button{flex:1;border-radius:12px;padding:10px;font-weight:800;font-size:15px;color:#fff;background:#2e9e44}#saves .row button.del{background:#d63a2f}#saves #sclose{background:#0009;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800}
+#irestart{display:none}#irestart.on{display:flex}
 #intro .wrap{max-width:520px;margin:0 auto;padding:16px 16px 32px}
 #iback{background:#0008;border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
 #intro .top{text-align:center;margin:10px 0 18px}
@@ -93,7 +98,7 @@ h3{font-size:24px;margin:0 0 10px}
 <div class="wrap">
 <button id="iback">Sair</button>
 <div class="top"><svg id="iicon" viewBox="0 0 64 64"></svg><h2 id="ititle"></h2><p id="idesc"></p></div>
-<div class="icards" id="ihome"><button class="icard" id="istart"><b>▶</b>Iniciar partida</button><button class="icard" id="irulesbtn"><b>?</b>Regras</button></div>
+<div class="icards" id="ihome"><button class="icard" id="istart"><b>▶</b><span id="istartlab">Iniciar partida</span></button><button class="icard" id="irestart"><b>↺</b>Recomeçar do zero</button><button class="icard" id="irulesbtn"><b>?</b>Regras</button></div>
 <div id="irpanel" hidden><h3>Regras</h3><ol id="irules"></ol><button id="istart2">Iniciar partida</button></div>
 </div>
 </section>
@@ -149,6 +154,8 @@ h3{font-size:24px;margin:0 0 10px}
 
 <script>
 {
+let SLOT=1;try{SLOT=+localStorage.getItem('lt_slot')||1}catch(e){}
+const SK=k=>SLOT===1?k:'s'+SLOT+'_'+k;
 const $=s=>document.querySelector(s);
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
 const HEROES=[
@@ -171,7 +178,7 @@ const HEROES=[
 for(const h of HEROES){for(const k of['perk','pow','def','jmp','lives','kspd','shot','balls','magnet','coin2','keepslow','gkfast','flick','sweep','shield','gap','spd','cheese','sniff','fly','city'])delete h[k];h.pow=1;h.def=1;h.jmp=1;h.lives=3}
 const GAMES=[
  {id:'j2048',n:'2048',d:'Deslize e junte os números iguais até chegar ao 2048.',u:'pts',svg:'<rect width="64" height="64" fill="#bbada0"/><rect x="6" y="6" width="24" height="24" rx="3" fill="#edc22e"/><rect x="34" y="6" width="24" height="24" rx="3" fill="#f59563"/><rect x="6" y="34" width="24" height="24" rx="3" fill="#eee4da"/><rect x="34" y="34" width="24" height="24" rx="3" fill="#f65e3b"/><text x="18" y="23" font-size="10" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">2048</text><text x="46" y="23" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">16</text><text x="18" y="51" font-size="14" font-weight="900" text-anchor="middle" fill="#776e65" font-family="sans-serif">2</text><text x="46" y="51" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">64</text>'},
- {id:'bounce',n:'Bounce',d:'Plataforma clássica com 10 fases: role a bola vermelha, passe pelos aros e chegue à saída.',u:'pts',svg:'<rect width="64" height="64" fill="#bfe8ff"/><rect y="44" width="64" height="20" fill="#c4391f"/><path d="M0 50h64M0 57h64M10 44v6M26 44v6M42 44v6M58 44v6M18 50v7M34 50v7M50 50v7" stroke="#7a1f10" stroke-width="1.5"/><ellipse cx="46" cy="24" rx="4" ry="10" fill="none" stroke="#f2c230" stroke-width="3"/><circle cx="22" cy="33" r="10" fill="#e53935"/><ellipse cx="18" cy="29" rx="3" ry="2" fill="#fff9"/>'},
+ {id:'bounce',n:'Bounce',d:'Plataforma clássica com 40 fases: role a bola vermelha, passe pelos aros e chegue à saída.',u:'pts',svg:'<rect width="64" height="64" fill="#bfe8ff"/><rect y="44" width="64" height="20" fill="#c4391f"/><path d="M0 50h64M0 57h64M10 44v6M26 44v6M42 44v6M58 44v6M18 50v7M34 50v7M50 50v7" stroke="#7a1f10" stroke-width="1.5"/><ellipse cx="46" cy="24" rx="4" ry="10" fill="none" stroke="#f2c230" stroke-width="3"/><circle cx="22" cy="33" r="10" fill="#e53935"/><ellipse cx="18" cy="29" rx="3" ry="2" fill="#fff9"/>'},
  {id:'wsearch',n:'Word Search',d:'Find the hidden English words. New theme every level.',u:'nível',svg:'<rect width="64" height="64" fill="#14213d"/><rect x="6" y="6" width="52" height="52" rx="5" fill="#fdf6e3"/><rect x="10" y="14" width="44" height="10" rx="5" fill="#4dabf7aa"/><text x="32" y="22" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">W O R D</text><text x="32" y="38" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">K A Q T</text><text x="32" y="52" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">P L E X</text>'},
  {id:'wsort',n:'Copos coloridos',d:'Separe a água colorida: cada tubo com uma só cor.',u:'fase',svg:'<rect width="64" height="64" fill="#1b1f2a"/><g stroke="#b8d4e0" stroke-width="2"><path d="M8 8v40a6 6 0 0 0 12 0V8" fill="none"/><path d="M26 8v40a6 6 0 0 0 12 0V8" fill="none"/><path d="M44 8v40a6 6 0 0 0 12 0V8" fill="none"/></g><rect x="9" y="38" width="10" height="15" fill="#e53935"/><rect x="9" y="26" width="10" height="12" fill="#1e88e5"/><rect x="27" y="38" width="10" height="15" fill="#1e88e5"/><rect x="27" y="26" width="10" height="12" fill="#e53935"/><rect x="27" y="14" width="10" height="12" fill="#43a047"/><rect x="45" y="38" width="10" height="15" fill="#43a047"/>'},
  {id:'geo',n:'Volta ao mundo',d:'Mais de mil perguntas: bandeiras, capitais, continentes, turismo, culinária e curiosidades.',u:'pts',svg:'<rect width="64" height="64" fill="#0b3d5c"/><circle cx="32" cy="32" r="24" fill="#2f7fd6"/><path d="M18 20c6-2 10 2 14 0s4 6 0 8-10 0-12 6-6-2-4-8 0-4 2-6zM36 38c4-2 10 0 12 4s-4 8-8 6-8-6-4-10z" fill="#4caf50"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#ffffff55"/><path d="M32 8v48" stroke="#ffffff55"/>'},
@@ -194,8 +201,8 @@ const GAMES=[
   svg:'<rect width="64" height="64" fill="#2b6fd6"/><rect x="8" y="50" width="22" height="6" rx="3" fill="#7cf29a"/><rect x="34" y="34" width="22" height="6" rx="3" fill="#5fd3ff"/><rect x="12" y="16" width="22" height="6" rx="3" fill="#7cf29a"/><circle cx="44" cy="20" r="7" fill="#b84dff" stroke="#1a1030" stroke-width="3"/>'}];
 
 let sel=0,best={j2048:0,bounce:0,wsearch:0,wsort:0,geo:0,arco:0,golfe:0,basquete:0,pontos:0,poker:0,zigzag:0,truco:0,botao:0,curling:0,surf:0,penalti:0,sinuca:0,vidro:0,corrida:0,luta:0,pulo:0,tiro:0,quebra:0,voo:0,fuga:0,defesa:0,detetive:0},streak=0;
-try{const s=JSON.parse(localStorage.getItem('ligaturbo')||'{}');if(s.best)best={...best,...s.best};if(s.sel!=null&&HEROES[s.sel])sel=s.sel}catch(e){}
-function save(){try{localStorage.setItem('ligaturbo',JSON.stringify({best,sel}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(SK('ligaturbo'))||'{}');if(s.best)best={...best,...s.best};if(s.sel!=null&&HEROES[s.sel])sel=s.sel}catch(e){}
+function save(){try{localStorage.setItem(SK('ligaturbo'),JSON.stringify({best,sel}))}catch(e){}}
 
 /* ---------- desenho dos heróis ---------- */
 const OUT='#1a1030';
@@ -304,7 +311,7 @@ function hubLoop(ts){
 
 const RULES={
  j2048:["Deslize o dedo para cima, baixo, esquerda ou direita: todas as peças andam para esse lado.", "Duas peças com o mesmo número se juntam numa só, com a soma (2+2=4, 4+4=8...).", "Depois de cada jogada aparece uma nova peça 2 ou 4.", "Chegue à peça 2048! Você pode continuar depois disso. O jogo acaba quando não houver mais jogadas."],
- bounce:["Use ◀ e ▶ para rolar a bola vermelha e o botão Pular para quicar.", "Passe por dentro de todos os aros amarelos da fase: eles ficam cinza quando você passa. A saída só abre depois de todos.", "Espinhos no chão e no teto tiram uma vida. O cristal azul é o ponto de controle: você volta para ele quando perde uma vida.", "Na água a bola afunda devagar e fica mais lenta: aperte Pular para nadar para cima. O bloco verde é uma mola que joga a bola bem alto. A bolinha vermelha com + dá uma vida extra.", "São 10 fases longas e cada vez mais difíceis, com plataformas sobre espinhos, túneis com espinhos no teto, piscinas fundas e escaladas. O jogo lembra a fase em que você parou."],
+ bounce:["Use ◀ e ▶ para rolar a bola vermelha e o botão Pular para quicar.", "Passe por dentro de todos os aros amarelos da fase: eles ficam cinza quando você passa. A saída só abre depois de todos.", "Espinhos no chão e no teto tiram uma vida. O cristal azul é o ponto de controle: você volta para ele quando perde uma vida.", "Na água a bola afunda devagar e fica mais lenta: aperte Pular para nadar para cima. O bloco verde é uma mola que joga a bola bem alto. A bolinha vermelha com + dá uma vida extra.", "São 40 fases longas e cada vez mais difíceis, com plataformas sobre espinhos, túneis com espinhos no teto, piscinas fundas e escaladas. O jogo lembra a fase em que você parou."],
  wsearch:["Find all the English words hidden in the grid. The words are listed below the grid.", "Drag your finger from the first letter to the last letter of a word.", "Words can go across, down and, in higher levels, diagonally and backwards.", "Each level has a new theme (animals, fruits, colors...) and the grid gets bigger. The game remembers your level."],
  wsort:["Toque num tubo para pegá-lo e depois toque em outro para despejar a água.", "Só dá para despejar em cima da mesma cor ou num tubo vazio, e cada tubo leva 4 camadas.", "Deixe cada tubo com uma só cor para passar de fase. A cada fase entram mais cores.", "Desfazer volta a última jogada, Reiniciar recomeça a fase e +1 tubo dá um tubo vazio extra (uma vez por fase)."],
  geo:["São mais de mil perguntas: bandeiras, capitais (do país para a capital e da capital para o país), continentes, capitais do Brasil, pontos turísticos, culinária e curiosidades (rios, montanhas, moedas, línguas, bandeiras...).", "Escolha o tema e quantas perguntas quer: 10, 20, 50 ou 100. Cada uma tem 4 opções e 15 segundos.", "Acerto vale 100 pontos, mais um bônus pelo tempo que sobrou e por acertos seguidos.", "O jogo guarda as perguntas que você já respondeu e dá preferência às que ainda não viu, por isso cada partida é diferente."],
@@ -324,7 +331,23 @@ const RULES={
  pontos:["Cada cor aparece em 2 pontos. Ligue os pares da mesma cor arrastando o dedo pelos quadrados.","As linhas não podem se cruzar. Se passar por cima de outra linha, ela é cortada.","Para vencer, ligue todos os pares e preencha todos os quadrados do tabuleiro.","Desfazer volta o último traço, Reiniciar limpa o nível e Dica mostra o caminho certo de uma cor (você ganha 1 dica a cada nível).","Os níveis vão ficando maiores: 5x5, 6x6, 7x7 e 8x8. Seu progresso fica salvo."],
  poker:["Escolha jogar com 2 jogadores (você contra 1) ou com 4 (você contra 3 rivais). Todos começam com 1000 fichas.","Cada jogador recebe 2 cartas fechadas. Na mesa saem 5 cartas comunitárias: 3 no flop, 1 no turn e 1 no river.","Antes de cada mão, dois jogadores apostam os blinds (pequeno e grande). Os blinds sobem a cada 6 mãos.","Na sua vez: Desistir (larga a mão), Passar (se ninguém apostou), Pagar (iguala a aposta) ou Aumentar.","Painel SEU JOGO: mostra a cada rodada o que você tem (par, trinca, flush...), se falta uma carta para flush ou sequência e sua chance de vencer.","Vence quem formar o melhor jogo de 5 cartas. Da mais fraca para a mais forte: carta alta, um par, dois pares, trinca, sequência, flush, full house, quadra, straight flush.","Quem vai all-in só disputa o que conseguiu cobrir; o resto vira pote paralelo entre os outros.","Ganha quem ficar com todas as fichas. Se as suas acabarem, você perde."]};
 let introId='';
-function intro(id){const gm=GAMES.find(x=>x.id===id);introId=id;cancelAnimationFrame(hubRaf);
+const PROG={bounce:{k:'lt_bnc',t:'Fase',reset:()=>{bncLevel=1}},wsearch:{k:'lt_ws',t:'Level',reset:()=>{wsLevel=1}},wsort:{k:'lt_wsort',t:'Fase',reset:()=>{wsortLevel=1}},pontos:{k:'lt_flow',t:'Nível',reset:()=>{flowLevel=1}},geo:{k:'lt_geo_seen',t:'perguntas vistas',list:1,reset:()=>{}}};
+const SKs=n=>k=>n===1?k:'s'+n+'_'+k;
+function progOf(id,n){const P=PROG[id];try{const v=localStorage.getItem(SKs(n)(P.k));if(!v)return 0;return P.list?JSON.parse(v).length:+v}catch(e){return 0}}
+function slotSummary(n){const L=[];const nm={bounce:'Bounce',wsearch:'Word Search',wsort:'Copos coloridos',pontos:'Ligue os pontos',geo:'Volta ao mundo'};
+ for(const id in PROG){const v=progOf(id,n);if(v>(PROG[id].list?0:1))L.push(PROG[id].list?`${nm[id]}: ${v} perguntas vistas`:`${nm[id]}: ${PROG[id].t.toLowerCase()} ${v}`)}
+ let rec=0;try{const b=JSON.parse(localStorage.getItem(SKs(n)('ligaturbo'))||'{}').best||{};rec=Object.values(b).filter(x=>x>0).length}catch(e){}
+ if(rec)L.push(`Recordes em ${rec} jogo${rec>1?'s':''}`);return L}
+const ALLK=['ligaturbo','lt_bnc','lt_flow','lt_geo_seen','lt_mesa','lt_ws','lt_wsort','lt_zzcor'];
+function renderSaves(){const box=$('#slist');box.textContent='';for(const n of[1,2,3]){const L=slotSummary(n),d=document.createElement('div');d.className='sl'+(n===SLOT?' cur':'');
+  const h=document.createElement('h3');h.textContent=`Slot ${n}`+(n===SLOT?' · em uso':'');d.append(h);const ul=document.createElement('ul');for(const t of L.length?L:['Vazio: nenhum progresso ainda']){const li=document.createElement('li');li.textContent=t;ul.append(li)}d.append(ul);
+  const row=document.createElement('div');row.className='row';const u=document.createElement('button');u.textContent=n===SLOT?'Continuar':'Usar este slot';u.onclick=()=>{if(n===SLOT){$('#saves').hidden=true;return}try{localStorage.setItem('lt_slot',n)}catch(e){}location.reload()};
+  const del=document.createElement('button');del.className='del';del.textContent='Apagar';del.onclick=()=>{if(!confirm(`Apagar todo o progresso e os recordes do Slot ${n}?`))return;for(const k of ALLK)try{localStorage.removeItem(SKs(n)(k))}catch(e){}if(n===SLOT)location.reload();else renderSaves()};
+  row.append(u,del);d.append(row);box.append(d)}}
+$('#savesbtn').onclick=()=>{renderSaves();$('#saves').hidden=false};$('#sclose').onclick=()=>{$('#saves').hidden=true};$('#slotname').textContent='Slot '+SLOT;
+$('#irestart').onclick=()=>{const P=PROG[introId];if(!P||!confirm('Apagar o progresso deste jogo neste slot e começar do zero?'))return;try{localStorage.removeItem(SK(P.k))}catch(e){}P.reset();$('#intro').hidden=true;start(introId)};
+function introProg(id){const P=PROG[id],v=P?progOf(id,SLOT):0,has=P&&v>(P.list?0:1);$('#irestart').classList.toggle('on',!!has);$('#istartlab').textContent=has?(P.list?'Continuar':`Continuar · ${P.t} ${v}`):'Iniciar partida'}
+function intro(id){const gm=GAMES.find(x=>x.id===id);introId=id;cancelAnimationFrame(hubRaf);introProg(id);
  $('#ititle').textContent=gm.n;$('#idesc').textContent=gm.d;$('#iicon').innerHTML=gm.svg;
  const ol=$('#irules');ol.textContent='';for(const r of RULES[id]||[]){const li=document.createElement('li');li.textContent=r;ol.append(li)}
  $('#ihome').hidden=false;$('#irpanel').hidden=true;$('#hub').hidden=true;$('#intro').hidden=false;$('#intro').scrollTop=0}
@@ -693,7 +716,7 @@ function Sinuca(){
  const nums=[1,2,3,4,5,6,7,9,10,11,12,13,14,15].sort(()=>Math.random()-.5);
  const B=[{n:0,x:.5,y:1.5,vx:0,vy:0}];let k=0;
  for(let i=0;i<5;i++)for(let j=0;j<=i;j++){const n=(i===2&&j===1)?8:nums[k++];B.push({n,x:.5+(j-i/2)*R*2.04,y:.62-i*R*2*.87*1.02,vx:0,vy:0})}
- const FELTS=[['Verde','#1f8f6a'],['Azul','#1f5fbf'],['Vermelho','#b3263a'],['Roxo','#6a2fb0'],['Preto','#2a2a33'],['Vinho','#6b1f3a']];let felt='#1f8f6a';try{felt=localStorage.getItem('lt_mesa')||felt}catch(e){}
+ const FELTS=[['Verde','#1f8f6a'],['Azul','#1f5fbf'],['Vermelho','#b3263a'],['Roxo','#6a2fb0'],['Preto','#2a2a33'],['Vinho','#6b1f3a']];let felt='#1f8f6a';try{felt=localStorage.getItem(SK('lt_mesa'))||felt}catch(e){}
  const S={turn:'p',grp:{p:null,c:null},state:'cor',first:null,pot:[],drag:null,aimA:-Math.PI/2,pow:0,msg:'Sua vez!',msgT:1.5,cpuT:0,cpu:null,t:0,msg2:''};
  const geo=()=>{const Tw=Math.min(W-48,(H-190)/2),x0=(W-Tw)/2,y0=Math.max(84,80+((H-170)-2*Tw)/2);return{Tw,x0,y0}};
  const cue=()=>B[0];
@@ -741,7 +764,7 @@ function Sinuca(){
   return{x:c.x+dx*bt,y:c.y+dy*bt,hit}}
  const toT=(x,y)=>{const G=geo();return[(x-G.x0)/G.Tw,(y-G.y0)/G.Tw]};
  return{_s:S,hint:'',
- down(x,y){if(S.state==='cor'){const bw=(W-48)/2;FELTS.forEach((f,i)=>{const bx=16+(i%2)*(bw+16),by=170+Math.floor(i/2)*110;if(x>bx&&x<bx+bw&&y>by&&y<by+94){felt=f[1];try{localStorage.setItem('lt_mesa',felt)}catch(e){}S.state='aim';S.msg='Sua vez!';S.msgT=1.5}});return}if(S.state!=='aim')return;S.drag={x0:x,y0:y,x,y}},
+ down(x,y){if(S.state==='cor'){const bw=(W-48)/2;FELTS.forEach((f,i)=>{const bx=16+(i%2)*(bw+16),by=170+Math.floor(i/2)*110;if(x>bx&&x<bx+bw&&y>by&&y<by+94){felt=f[1];try{localStorage.setItem(SK('lt_mesa'),felt)}catch(e){}S.state='aim';S.msg='Sua vez!';S.msgT=1.5}});return}if(S.state!=='aim')return;S.drag={x0:x,y0:y,x,y}},
  move(x,y){if(!S.drag)return;S.drag.x=x;S.drag.y=y;const dx=S.drag.x0-x,dy=S.drag.y0-y,L=Math.hypot(dx,dy);if(L>6)S.aimA=Math.atan2(dy,dx);S.pow=Math.min(1,L/(Math.min(W,H)*.4))},
  up(x,y){if(!S.drag)return;this.move(x,y);S.drag=null;if(S.pow>.04)shoot(S.aimA,S.pow);S.pow=0},
  update(dt){S.t+=dt;S.msgT-=dt;if(S.state==='cor')return;
@@ -1080,7 +1103,7 @@ function Truco(){
 /* ---------- Ziguezague ---------- */
 function Zigzag(){
  const h=HEROES[sel];
- const BC=['heroi','#ff3b30','#ff9500','#ffd23f','#34c759','#00c7be','#3a86ff','#af52de','#ff2d92','#ffffff','#8e8e93','#1a1030'];let bc='heroi';try{bc=localStorage.getItem('lt_zzcor')||'heroi'}catch(e){}
+ const BC=['heroi','#ff3b30','#ff9500','#ffd23f','#34c759','#00c7be','#3a86ff','#af52de','#ff2d92','#ffffff','#8e8e93','#1a1030'];let bc='heroi';try{bc=localStorage.getItem(SK('lt_zzcor'))||'heroi'}catch(e){}
  const sw=()=>{const per=6,r=19,gap=50;return BC.map((c,i)=>({c,x:W/2+((i%per)-(per-1)/2)*gap,y:H*.44+Math.floor(i/per)*gap,r}))};
  const Z={path:[],map:new Map(),bx:0,by:0,dir:0,score:0,state:'ready',t:0,fall:0,fy:0,fx:[],li:1,lj:0,gd:0,run:3,ci:0};
  function add(i,j,gem){const k=i+','+j;if(Z.map.has(k))return;Z.map.set(k,Z.path.length);Z.path.push({i,j,gem,drop:0,dv:0})}
@@ -1090,7 +1113,7 @@ function Zigzag(){
  const geo=()=>{const tw=Math.min(W*.13,56);return{tw,th:tw/2,dep:tw*.55}};
  const hue=()=>(200+Z.score*4)%360;
  return{hint:'',
- down(x,y){if(Z.state==='ready'){for(const q of sw())if(Math.hypot(x-q.x,y-q.y)<q.r+6){bc=q.c;try{localStorage.setItem('lt_zzcor',bc)}catch(e){}return}Z.state='run';return}if(Z.state==='run'){Z.dir=1-Z.dir;Z.score++}},
+ down(x,y){if(Z.state==='ready'){for(const q of sw())if(Math.hypot(x-q.x,y-q.y)<q.r+6){bc=q.c;try{localStorage.setItem(SK('lt_zzcor'),bc)}catch(e){}return}Z.state='run';return}if(Z.state==='run'){Z.dir=1-Z.dir;Z.score++}},
  key(k){if(k===' '||k==='ArrowUp')this.down(-99,-99)},
  update(dt){Z.t+=dt;for(const f of Z.fx){f.t-=dt;f.y-=50*dt}Z.fx=Z.fx.filter(f=>f.t>0);
   if(Z.state==='fall'){Z.fall+=dt;Z.fy+=Z.fall*900*dt;if(Z.fall>1.1){Z.state='over';end(Z.score,'Caiu!',`Você fez ${Z.score} ponto${Z.score===1?'':'s'}.`)}return}
@@ -1347,7 +1370,7 @@ function Basquete(){
 }
 
 /* ---------- Ligue os pontos (estilo Flow) ---------- */
-let flowLevel=1;try{flowLevel=+localStorage.getItem('lt_flow')||1}catch(e){}
+let flowLevel=1;try{flowLevel=+localStorage.getItem(SK('lt_flow'))||1}catch(e){}
 function Pontos(){
  const COLS=['#ff3b30','#ffd60a','#34c759','#3a86ff','#ff9500','#32d7f0','#ff2d92','#af52de','#f2f2f7','#8b5a2b'];
  const F={lvl:flowLevel,n:5,dots:[],sol:[],paths:[],own:[],cur:-1,hist:[],hints:3,won:false,t:0,msg:'',msgT:0,wonT:0};
@@ -1382,7 +1405,7 @@ function Pontos(){
   const o=F.own[q[0]][q[1]];if(o>=0){F.cur=o;cutAt(o,q);F.paths[o].push(q);rebuild();return}F.hist.pop();F.cur=-1},
  move(x,y){if(F.cur>=0)moveTo(cellAt(x,y))},
  up(){if(F.cur<0)return;F.cur=-1;checkWin()},
- update(dt){F.t+=dt;F.msgT-=dt;if(F.won){F.wonT-=dt;if(F.wonT<=0){F.lvl++;flowLevel=F.lvl;try{localStorage.setItem('lt_flow',F.lvl)}catch(e){}load()}}},
+ update(dt){F.t+=dt;F.msgT-=dt;if(F.won){F.wonT-=dt;if(F.wonT<=0){F.lvl++;flowLevel=F.lvl;try{localStorage.setItem(SK('lt_flow'),F.lvl)}catch(e){}load()}}},
  draw(){const G=geo(),c=G.cell;
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2d5d8a');bg.addColorStop(1,'#0f2a47');g.fillStyle=bg;g.fillRect(0,0,W,H);
   g.fillStyle='#0b1e33';g.beginPath();g.roundRect(G.x0-6,G.y0-6,G.sz+12,G.sz+12,14);g.fill();
@@ -1766,7 +1789,7 @@ function J2048(){
 }
 
 /* ---------- Bounce (plataforma) ---------- */
-let bncLevel=1;try{bncLevel=+localStorage.getItem('lt_bnc')||1}catch(e){}
+let bncLevel=1;try{bncLevel=+localStorage.getItem(SK('lt_bnc'))||1}catch(e){}
 function Bounce(){
  const LV=[
 `##############################################################################
@@ -1898,7 +1921,397 @@ function Bounce(){
 #S....B.####^^....^^^^^^^^^^^^^^^^^^^^^^^^^...C............^.........^.........................C..###########^^.................^^^...###..C...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^....B.####^^...................^........C..###########^^.....^^^.......E.#
 #########################################################################^^^^##~~~~~~~~~~~~~~###############################################################################################^^^^#######################################################
 ###############################################################################~~^~~~^o~~^~~~##########################################################################################################################################################
-#######################################################################################################################################################################################################################################################`];
+#######################################################################################################################################################################################################################################################`,
+`##############################################################################################################################################
+#.........................................................................############.......................................................#
+#................................................................o........############.......................................................#
+#.........................................................................############.......................................................#
+#.............................................................#####.......############.........................................o.............#
+#.....o.........o..........o................................#######.......############...........o...........................................#
+#.........................................................#########.......############....L...................................####...........#
+#.........................###.....o..................o....#########.........v....v..............###.....................o.....####......o....#
+#.....##...##...##.......#####..........................###########...........o..........###...#####..........................####...........#
+#S....^^^^^^^^^^^^^^^...#######..................C......###########^^..............^.....###..#######........C...^^^........B.####^^.......E.#
+#####################################^^^^##^^^^########################################################^^^^###################################
+##############################################################################################################################################
+##############################################################################################################################################`,
+`##########################################################################################################################
+#..................................###############.....................######............................................#
+#.............o....................###############.....................######............................................#
+#..................................###############.....................######............................................#
+#..........#####...................###############.....................######............................................#
+#........#######...................###############.....................######............................................#
+#......#########...................###############.....................vvvvvv............................................#
+#......#########...............o.....v....v....v....................................................................o....#
+#....###########........................o.................................o.............o................................#
+#S...###########^^..........................^.........^^^...C...............................^^^...C...^^...............E.#
+######################~~~~~~###################################~~~~~~##########~~~~~~######################~~~~~~#########
+######################~~^o~~###################################~~^o~~##########~~^o~~######################~~^o~~#########
+##########################################################################################################################`,
+`######################################################################################################################################################
+#.................................######...###########...............................................................................................#
+#.........................o.......######...###########...............................o................................................o..............#
+#.................................######...###########...............................................................................................#
+#......................#####......######...###########..........o.................#####...............o............................#####.............#
+#....................#######......######...###########..........................#######..........................................#######.............#
+#..................#########......vvvvvv...###########.........####...........#########.......L......####........o.............#########.............#
+#..................#########.................v....v............####......o....#########..............####......................#########.............#
+#.............o..###########.........o..........o..............####.........###########......###.....####......####.......o..###########.............#
+#S...............###########^^......................^....C...B.####^^.......###########^^....###...B.####^^...######..C......###########^^.........E.#
+#####~~~~~~###################################################################################################################################^^^#####
+#####~~^o~~###########################################################################################################################################
+######################################################################################################################################################`,
+`##################################################################################################################################################################
+#...................................############.................................................................................................................#
+#...................................############.........................o....................o..................................................................#
+#...................................############.................................................................................................................#
+#...................................############......................#####................#####.................................................................#
+#...........o.........o.............############....................#######..............#######.........................o.........o.........o...................#
+#......o............................############..................#########............#########.................................................................#
+#.....................................v....v......................#########............#########............................................................o....#
+#.....##....##...##...##...##...........o...........o...........###########.......o..###########.........................##...##...##...##...##..................#
+#S...####...^^^^^^^^^^^^^^^^^^^^.............^..........^^...C..###########^^........###########^^.....^^^...........C...^^^^^^^^^^^^^^^^^^^^^^^^^.............E.#
+#############################################################################################################~~~~~~##################################^^^^#########
+#############################################################################################################~~^o~~###############################################
+##################################################################################################################################################################`,
+`#######################################################################################################################################################################
+#.....############................################...######...........................................................................................................#
+#.....############................################...######.......................o...................................................................................#
+#.....############................################...######...........................................................................................................#
+#.....############.......o........################...######....................#####..............................................................o...................#
+#.....############................################...######..................#######.............o.........o.........o..............o.................................#
+#.....############......####......################...vvvvvv................#########.............................................................####.................#
+#.......v....v..........####........v....v....v............................#########..............................................####.....o.....####.................#
+#...........o...........####..............o.............o................###########.............##...##...##...##...##..........######..........####............o....#
+#S.............^......B.####^^.............^.................C...........###########^^...........^^^^^^^^^^^^^^^^^^^^^^^^^...C..########.......B.####^^.............E.#
+################################################################~~~~~~~###################^^^^############################################################^^^^#########
+################################################################~~^o~~~################################################################################################
+#######################################################################################################################################################################`,
+`###############################################################################################################################################################################
+#.....############........................################............................................................#######.................................................#
+#.....############........................################............................................................#######.................................................#
+#.....############........................################............................................................#######.................................................#
+#.....############...............o........################............................................................#######.................................................#
+#.....############......o.................################.....................................o.........o............#######......o.........o................................#
+#.....############..............####......################......................o.....L...............................vvvvvvv.................................................#
+#.......v....v.........##.......####........v....v....v.........................................................................................................o.............#
+#...........o.........####......####..............o..............o............####...###...o...##...##...##...##.........o.........##...##...##...##..........................#
+#S.............^.....######...B.####^^.............^.........C...............######..###.......^^^^^^^^^^^^^^^^^^^^............C...^^^^^^^^^^^^^^^^^^^^.....................E.#
+####################################################################~~~~~~~###############################################################################^^^######~~~~~~~#####
+####################################################################~~^o~~~########################################################################################~~^o~~~#####
+###############################################################################################################################################################################`,
+`######################################################################################################################################################################
+#.........................#############.........................................#######..............................................................................#
+#.........................#############.........................................#######..............................................................................#
+#.........................#############.........................................#######..............................................................................#
+#.........................#############.......................o.................#######.......................................................o......................#
+#..................o......#############.........................................#######.......................o.........o.........o..................................#
+#......o..................#############......................####...............vvvvvvv......................................................####....................#
+#...........o....####.......v....v....v......................####............o............o...............o..................................####...............o....#
+#.....##........######..........o......................o.....####..................o..........................##...##...##...##...##.........####....................#
+#S...####......########............^...............C.......B.####^^....^^.............................C.......^^^^^^^^^^^^^^^^^^^^^^^^^....B.####^^................E.#
+##########################################~~~~~~~############################################~~~~~~~##################################################~~~~~~~#########
+##########################################~~^o~~~############################################~~^o~~~##################################################~~^o~~~#########
+######################################################################################################################################################################`,
+`#####################################################################################################################################
+#...................................................#############..................#################................................#
+#...................................................#############..................#################................................#
+#...................................................#############..................#################................................#
+#..............................o....................#############..................#################................................#
+#........o..........................................#############..................#################................................#
+#................o............####..................#############..................#################................................#
+#......####...................####....................v....v....v....o.........o.....v....v....v....................................#
+#.....######....##............####........................o................................o....................o...................#
+#S...########..####.........B.####^^...C.....................^..............................^..........C..........................E.#
+#####################^^^^#################~~~~~~~#######################^^^^##############################^^^######^^^^##~~~~~~~#####
+##########################################~~^o~~~########################################################################~~^o~~~#####
+#####################################################################################################################################`,
+`###############################################################################################################################################################################################
+#.....#############............................................................................................##############..........#######................................................#
+#.....#############....................................................................o.......................##############..........#######................................................#
+#.....#############............................................................................................##############..........#######................................................#
+#.....#############.......o...............o.........................................#####......................##############..........#######...........o....................................#
+#.....#############...............................................................#######......................##############..........#######....................o.........o.................#
+#.....#############......####............####.......o...........................#########.............L........##############..........vvvvvvv..........####..................................#
+#.......v....v....v......####............####................o..................#########........................v....v....v............................####..................................#
+#...........o............####......o.....####......###.....................o..###########............###...o..........o.............o.....o.............####......##...##...##...##...........#
+#S.............^.......B.####^^........B.####^^...#####..C....................###########^^..........###................^.......C.....................B.####^^....^^^^^^^^^^^^^^^^^^^^...C..E.#
+################################################################~~~~~~~~#######################^^^^#############################################^^^############################################
+################################################################~~^~o~^~#######################################################################################################################
+###############################################################################################################################################################################################`,
+`###################################################################################################################################################################################################
+#...............................................................................................##################................................................................................#
+#...............................................................................................##################...................o............................................................#
+#...............................................................................................##################................................................................................#
+#................................................................o.....................o........##################................#####..................o........................................#
+#.......o......................o.........o...................................o..................##################..............#######...............................o.........o.................#
+#...............................................................####..................####......##################............#########.........o.......####......................................#
+#......###................................................o.....####.......####.......####........v....v....v....v.......o....#########.................####......................................#
+#.....#####....................##...##...##...##................####......######......####...............o..................###########.......####......####......o...##...##...##...##...........#
+#S...#######...................^^^^^^^^^^^^^^^^^^^^...C.......B.####^^...########...B.####^^.............^...........C......###########^^....######...B.####^^........^^^^^^^^^^^^^^^^^^^^...C..E.#
+##############~~~~~~~~##^^^^#######################################################################################################################################################################
+##############~~^~o~^~#############################################################################################################################################################################
+###################################################################################################################################################################################################`,
+`##########################################################################################################################################################################
+#..........................................................########........#################.............................................................................#
+#..........................................................########........#################.........................o...................................................#
+#..........................................................########........#################.............................................................................#
+#..................................................o.......########........#################......................#####..................................................#
+#..........................................................########........#################....................#######.............o.........o.........o................#
+#......o..........................................####.....vvvvvvvv...L....#################..................#########..................................................#
+#...........................................o.....####.......................v....v....v...........o..........#########..................................................#
+#.....###.........................................####.........o.....###...........o........................###########.............##...##...##...##...##..........o....#
+#S...#####.............^^^........C...^^........B.####^^.............###............^..........C.......^^...###########^^...........^^^^^^^^^^^^^^^^^^^^^^^^^...C......E.#
+############~~~~~~~~#########^^^#############################################################################################^^^^#########################################
+############~~^~o~^~######################################################################################################################################################
+##########################################################################################################################################################################`,
+`#######################################################################################################################################################################################################################################################################################
+#...................................................################..............................................................................................................................................................................................###############.....#
+#...................................................################................o.............................................................................................................................................................................###############.....#
+#...................................................################..............................................................................................................................................................................................###############.....#
+#...................................................################.............#####.................o.....................................................o....................................................................................................###############.....#
+#.....o.........o.........o...............o.........################...........#######................................o......o.........o.................................o.........o.............o.........o.......................o.........o....................###############.....#
+#...................................................################.........#########................####...........................................L......####..................................................................................................###############.....#
+#........................................##.....o.....v....v....v.......o....#########................####......o....###....................................####..............................................................................................o.....v....v....v.......#
+#.....##...##...##...##...##...##.......####................o..............###########..........o.....####..........#####....##...##...##...##......###.....####.........##...##...##...##.......##...##...##...##.............o...##...##...##...##.....................o............#
+#S....^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...######................^.............###########^^....C.......B.####^^.......#######...^^^^^^^^^^^^^^^^^^^^...###...B.####^^...C...^^^^^^^^^^^^^^^^^^^^....^^^^^^^^^^^^^^^^^^^^..............^^^^^^^^^^^^^^^^^^^^...C................^........E.#
+########################################################################################################################################################################################################################^^^^###########################################################
+#######################################################################################################################################################################################################################################################################################
+#######################################################################################################################################################################################################################################################################################`,
+`##########################################################################################################################################################################################################################################################################
+#.........................................##################.......########.....########........................................................................................................................................................########.....########....#
+#............................o............##################.......########.....########......................................................................................o.................................................................########.....########....#
+#.........................................##################.......########.....########........................................................................................................................................................########.....########....#
+#.........................#####...........##################.......########.....########...................................................................................#####................................................................########.....########....#
+#.......................#######...........##################.......########.....########...o.........o.........o........o.........o.........o............................#######.......o.........o.............o.........o.........o............########.....########....#
+#.....................#########...........##################.......vvvvvvvv.....vvvvvvvv.............................................................L.................#########................................................................vvvvvvvv.....vvvvvvvv....#
+#.....................#########.......o.....v....v....v....v...........................................................................................................#########.........................................................................................#
+#................o..###########....................o............o......o............o......##...##...##...##...##.......##...##...##...##...##......###...........o..###########.......##...##...##...##.......##...##...##...##...##...##..........o............o.......#
+#S..................###########^^..................^.........................C.............^^^^^^^^^^^^^^^^^^^^^^^^^....^^^^^^^^^^^^^^^^^^^^^^^^^...###.......C......###########^^.....^^^^^^^^^^^^^^^^^^^^....^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.............C............E.#
+#####~~~~~~~~~###########################################################################################################################################^^^##############################################################################################################
+#####~~^~o~^~~############################################################################################################################################################################################################################################################
+##########################################################################################################################################################################################################################################################################`,
+`###############################################################################################################################################################################################################
+#..............................................................########...........................................################.......................########.........########......#################.....#
+#.............o.....................................o..........########...........................................################...............o.......########.........########......#################.....#
+#..............................................................########...........................................################.......................########.........########......#################.....#
+#..........#####.................................#####.........########...........................................################............#####......########.........########......#################.....#
+#........#######...............................#######.........########..............o.........o.........o........################..........#######......########.........########......#################.....#
+#......#########.............................#########.........vvvvvvvv...........................................################........#########......vvvvvvvv.........vvvvvvvv......#################.....#
+#......#########.............................#########..............................................................v....v....v...........#########.......................................v....v....v.........#
+#....###########........................o..###########.............o.............o...##...##...##...##...##...............o.............###########..........o................o.................o.............#
+#S...###########^^.........................###########^^....C.............^^^........^^^^^^^^^^^^^^^^^^^^^^^^^.............^.........C..###########^^...............^^^.............C............^..........E.#
+######################~~~~~~~~~##^^^^##########################################################################################################################################################################
+######################~~^~o~^~~################################################################################################################################################################################
+###############################################################################################################################################################################################################`,
+`####################################################################################################################################################################################################################################
+#..............................................................................................................................................................................########............................................#
+#.............o................................................................................................................................................................########........................o...................#
+#..............................................................................................................................................................................########............................................#
+#..........#####..........o.................................................o..................................................................................................########.....................#####..................#
+#........#######.......................o.........o.........o......................................o.........o.........o.........................o.........o.........o..........########...................#######..................#
+#......#########.........####..............................................####............................................................L...................................vvvvvvvv...........o.....#########...........o......#
+#......#########.........####......o.......................................####...............o.........................................................................................................#########..................#
+#....###########.........####..........##...##...##...##...##...##.........####...................##...##...##...##...##...##.............###...##...##...##...##...##.............o.............##...###########..........###.....#
+#S...###########^^.....B.####^^........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^....B.####^^...C.............^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^....^^^...###...^^^^^^^^^^^^^^^^^^^^^^^^^...C.............^^^...####..###########^^....C..#####..E.#
+#######################################################################################^^^^#########################################################################################################################################
+####################################################################################################################################################################################################################################
+####################################################################################################################################################################################################################################`,
+`###########################################################################################################################################################################################################################
+#......................####################.......................#########...............................................################...................................................................#########....#
+#.............o........####################.......................#########...............................................################...................................................................#########....#
+#......................####################.......................#########...............................................################...................................................................#########....#
+#..........#####.......####################.......................#########......................................o........################..............o....................................................#########....#
+#........#######.......####################.......................#########...............................................################..............................o.........o.........o................#########....#
+#......#########.......####################................o......vvvvvvvvv....................o................####......################.............####..................................................vvvvvvvvv....#
+#......#########.........v....v....v....v.............o.........................................................####........v....v....v................####.........o.....................................................#
+#....###########.................o........................##..........o.......o...............###...............####..............o....................####.............##...##...##...##...##...##.......o......o........#
+#S...###########^^..............^.........^....^^^.......####..C.............................#####........C...B.####^^.............^..........^^^....B.####^^...C.......^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^..................E.#
+#################################################################################~~~~~~~~~~#########^^^^###################################################################################################################
+#################################################################################~~^~~o^~~~################################################################################################################################
+###########################################################################################################################################################################################################################`,
+`##################################################################################################################################################################################################
+#................................................................................................................................................................................................#
+#.............o........................................................................................................................................................................o.........#
+#................................................................................................................................................................................................#
+#..........#####....................................................................................................................................................................#####........#
+#........#######..............................................o.........o.......................................o......o.........o.........o......................................#######........#
+#......#########................................o.......o...............................o........L.....o........................................................................#########........#
+#......#########..............................................................................................####.......................................o.................o....#########........#
+#....###########...............................###....####....##...##...##...##.......####......###...###....######....##...##...##...##...##...##............................###########........#
+#S...###########^^.....^^^....^^^....^^^...C..#####..######...^^^^^^^^^^^^^^^^^^^^...######..C..###..#####..########...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^............C............###########^^....E.#
+############################################################################################################################################################^^^#####^^^^##########################
+##################################################################################################################################################################################################
+##################################################################################################################################################################################################`,
+`##############################################################################################################################################################################################################
+#.................####################.........................................................................................................................................####################..........#
+#.................####################............o..................................o.........................................................................................####################..........#
+#.................####################.........................................................................................................................................####################..........#
+#.................####################.........#####..............................#####..........o.........................................o...............o...................####################..........#
+#.................####################.......#######..................o.........#######...............................................................................o........####################..........#
+#.................####################.....#########..........................#########.........####....................L.................####............####.................####################..........#
+#...................v....v....v....v.......#########.................###......#########.........####......o..................o............####......o.....####.......##..........v....v....v....v............#
+#...........................o............###########................#####...###########.........####...................###................####............####......####.................o...................#
+#S.........................^.........^...###########^^..........C..#######..###########^^.....B.####^^........^^^...C..###.......^^^....B.####^^........B.####^^...######..C............^.........^........E.#
+#####~~~~~~~~~~###########################################^^^^########################################################################################################################################^^^#####
+#####~~^~~o^~~~###############################################################################################################################################################################################
+##############################################################################################################################################################################################################`,
+`##############################################################################################################################################################################################################################################
+#...................................................................................##################...................#########..........................................#########........................................................#
+#.............o.....................................................................##################...................#########..................................o.......#########..............................o.........................#
+#...................................................................................##################...................#########..........................................#########........................................................#
+#..........#####...........................................................o........##################...................#########...............................#####......#########...........................#####........................#
+#........#######...........o.........o.........o....................................##################...................#########.............................#######......#########.........................#######........................#
+#......#########..........................................................####......##################...................vvvvvvvvv...........................#########......vvvvvvvvv.......................#########........................#
+#......#########..........................................................####........v....v....v....v..................................o....................#########.................................o....#########........................#
+#....###########.......o...##...##...##...##...##.........................####...............o............o..................o..........................o..###########..........o.........................###########...................o....#
+#S...###########^^.........^^^^^^^^^^^^^^^^^^^^^^^^^..........^^^...C...B.####^^.............^......................................C......................###########^^...........................C......###########^^....................E.#
+#######################################################^^^^##################################################~~~~~~~~~~####################~~~~~~~~~~##################################~~~~~~~~~~##########################~~~~~~~~~~#########
+#############################################################################################################~~^~~o^~~~####################~~^~~o^~~~##################################~~^~~o^~~~##########################~~^~~o^~~~#########
+##############################################################################################################################################################################################################################################`,
+`####################################################################################################################################################################################################################################################################################################################
+#.......................................######################........................####################.....................###################.........................................##################...............................................................................#########..............#
+#.......................................######################............o...........####################.....................###################.........................................##################...............................................................................#########..............#
+#.......................................######################........................####################.....................###################.........................................##################...............................................................................#########..............#
+#.......................................######################.........#####..........####################.....................###################.........................................##################..........................................................o....................#########..............#
+#.....o.........o.........o.............######################.......#######..........####################.....................###################....o.........o.........o................##################....o.........o.........o......................................................#########..............#
+#.......................................######################.....#########..........####################.....................###################....................................L....##################.........................................................####..........o.......vvvvvvvvv....o.........#
+#.........................................v....v....v....v.........#########............v....v....v....v.........................v....v....v....v............................................v....v....v....v.........................................................####...............o.........................#
+#.....##...##...##...##...##.......................o.............###########....................o.............o.........................o.............##...##...##...##...##.........###............o............##...##...##...##...##...##....................o.....####.........##...........o.......##....o....#
+#S....^^^^^^^^^^^^^^^^^^^^^^^^^..................^.........^.....###########^^....C............^.........^..............................^.............^^^^^^^^^^^^^^^^^^^^^^^^^...C..###............^............^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.....................B.####^^...C..####.................####......E.#
+##################################^^^############################################################################~~~~~~~~~~~######################################################################################################################~~~~~~~~~~~#######################################################
+#################################################################################################################~~^~~o^~~~~######################################################################################################################~~^~~o^~~~~#######################################################
+####################################################################################################################################################################################################################################################################################################################`,
+`###########################################################################################################################################################################################################################################
+#.........................................................................................................................................................................................................................................#
+#............................................................................o............................................................................................................................................................#
+#.........................................................................................................................................................................................................................................#
+#.........................................................................#####....................................................................................................................................o......................#
+#.......................................o.........o.........o...........#######.......o.........o.........o....................................o.........o.........o......................................................................#
+#.......................o.............................................#########..................................................L................................................................................####....................#
+#.................o...................................................#########.......................................................o...........................................................................####....................#
+#.....................####..............##...##...##...##...##......###########.......##...##...##...##...##...##...............###............##...##...##...##...##..............o...........o..................####....................#
+#S....^^....^^.......######...^^^...C...^^^^^^^^^^^^^^^^^^^^^^^^^...###########^^.....^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.........C..###............^^^^^^^^^^^^^^^^^^^^^^^^^....^^^............C....................B.####^^................E.#
+#######################################################################################################################^^^^##############^^^##########################################^^^#########~~~~~~~~~~~##############~~~~~~~~~~~#####
+##################################################################################################################################################################################################~~^~~o^~~~~##############~~^~~o^~~~~#####
+###########################################################################################################################################################################################################################################`,
+`#####################################################################################################################################################################################################################################################
+#.........................................................................##########........................................##########.....##########...............................................................................................#
+#.........................................................................##########........................................##########.....##########...........o................o..................................................................#
+#.........................................................................##########........................................##########.....##########...............................................................................................#
+#.........................................................................##########........................................##########.....##########........#####............#####..........................o...........o..........................#
+#.............................o.........o.........o.......................##########.......o.........o.........o............##########.....##########......#######..........#######.............o...................................................#
+#...............o.......o............................................o....vvvvvvvvvv........................................vvvvvvvvvv.....vvvvvvvvvv....#########........#########.........................####........####........................#
+#........................................................................................................................................................#########........#########............###..........####........####........................#
+#..........o...###....####....##...##...##...##...##...##..........####........o.......o...##...##...##...##...##...##...........o..............o......###########......###########.......o...#####.........####........####...................o....#
+#S............#####..######...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...C..######...................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...............C..............###########^^....###########^^........#######..C...B.####^^....B.####^^....................E.#
+#####^^^#########################################################################################################################################################################################################################~~~~~~~~~~~#########
+#################################################################################################################################################################################################################################~~^~~o^~~~~#########
+#####################################################################################################################################################################################################################################################`,
+`###################################################################################################################################################################################################################################
+#..........##########..##########......................##########......##########.......########################......##########..................................................................................................#
+#..........##########..##########......................##########......##########.......########################......##########.....................o...........................................................o................#
+#..........##########..##########......................##########......##########.......########################......##########..................................................................................................#
+#..........##########..##########......................##########......##########.......########################......##########..................#####.......................................................#####...............#
+#..........##########..##########......................##########......##########.......########################......##########................#######.......................................o.............#######...............#
+#......o...vvvvvvvvvv..vvvvvvvvvv......................vvvvvvvvvv......vvvvvvvvvv.......########################......vvvvvvvvvv..............#########...................................................#########...............#
+#...................................................................................o.....v....v....v....v....v....................o..........#########......................................###..........#########...............#
+#.....##........o...........o.......o.......................o.......o.......o.......................o......................o................###########.....................................#####....o..###########..........o....#
+#S...####....................................C...^^^.............................................^.........^.......C........................###########^^..........C...^^^.................#######......###########^^....C......E.#
+#######################################^^^^###########################################################################################^^^^###################^^^^############~~~~~~~~~~~~##########################################
+#############################################################################################################################################################################~~^~~~o~~~^~##########################################
+###################################################################################################################################################################################################################################`,
+`########################################################################################################################################################################################################################################################################################
+#............................................##########......................#####################........#######################....#######################..................................##########...............................................................................#
+#.............o..............................##########......................#####################........#######################....#######################..................................##########..................................................................o............#
+#............................................##########......................#####################........#######################....#######################..................................##########...............................................................................#
+#..........#####.............................##########.........o............#####################........#######################....#######################..................................##########...............................................................#####...........#
+#........#######.......................o.....##########......................#####################........#######################....#######################..................................##########.............................................................#######...........#
+#......#########.............................vvvvvvvvvv........####..........#####################........#######################....#######################..................................vvvvvvvvvv.....................o.....................................#########...........#
+#......#########......................###......................####............v....v....v....v.............v....v....v....v....v......v....v....v....v....v.......................................................................................................#########...........#
+#....###########.....................#####........o............####......o.............o..............o..............o..........................o..................................................o........................##....o..............................###########...........#
+#S...###########^^..................#######..............C...B.####^^.................^.........^..................^.........^................^.........^......C........................................................C..####..................................###########^^....C..E.#
+######################~~~~~~~~~~~~################################################################################################################################~~~~~~~~~~~~##~~~~~~~~~~~~##############~~~~~~~~~~~~###############~~~~~~~~~~~~##~~~~~~~~~~~~#########################
+######################~~^~~~o~~~^~################################################################################################################################~~^~~~o~~~^~##~~^~~~o~~~^~##############~~^~~~o~~~^~###############~~^~~~o~~~^~##~~^~~~o~~~^~#########################
+########################################################################################################################################################################################################################################################################################`,
+`############################################################################################################################################################################################################################################################################################################################
+#.........................................................................................................................................................................................####################...............#####################.........................................########################........#
+#.........................................................................................................................................................................................####################...............#####################.........................................########################........#
+#.........................................................................................................................................................................................####################...............#####################.........................................########################........#
+#.........................................................................................................................................................................................####################...............#####################.........................................########################........#
+#..................o.........o.........o...............................................o.........o.........o.................o.........o.........o.........o..............................####################...............#####################.............o...........................########################........#
+#.....................................................o..............................................................................................................................L....####################...............#####################.........................................########################........#
+#...........................................................................................................................................................................................v....v....v....v.............o.....v....v....v....v...............###...............o............v....v....v....v....v.........#
+#..................##...##...##...##...##...##.......###...........................o...##...##...##...##...##...##.......o...##...##...##...##...##...##...##.......................###.............o..................................o.................o...#####....o................................o...................#
+#S..........^^^....^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...#####..C...........................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...C................###............^.........^....^^^.................^.........^....C......#######.................^^^.............^.........^.......C..E.#
+#####^^^^#####################################################~~~~~~~~~~~~##^^^^######################################################################################~~~~~~~~~~~~#######################################################################################^^^^###############################################
+##############################################################~~^~~~o~~~^~############################################################################################~~^~~~o~~~^~##########################################################################################################################################
+############################################################################################################################################################################################################################################################################################################################`,
+`##############################################################################################################################################################################################################################################################################################
+#......................................................................................................###########............########################.......................................................................................................................................#
+#............................o.........................................................................###########............########################.......................................................................................................................................#
+#......................................................................................................###########............########################.......................................................................................................................................#
+#.........................#####.............................................................o..........###########............########################.....................................................................................................o.................................#
+#.......o...............#######........................................................................###########............########################....o.........o.........o............o.........o.........o...........o.........o.........o.............................................#
+#.....................#########............................................................####........vvvvvvvvvvv...L........########################....................................................................................................####.....................o.........#
+#......###............#########.............................o..........o...................####.................................v....v....v....v....v..................................o..................................................................####...............................#
+#.....#####.........###########............................................................####.............o.......###...o...............o...............##...##...##...##...##...........##...##...##...##...##..........##...##...##...##...##.........####....................###........#
+#S...#######........###########^^.........C.....................^^^......................B.####^^...C...............###................^.........^........^^^^^^^^^^^^^^^^^^^^^^^^^........^^^^^^^^^^^^^^^^^^^^^^^^^...C...^^^^^^^^^^^^^^^^^^^^^^^^^....B.####^^.................#####..C..E.#
+##############^^^^###################^^^#####~~~~~~~~~~~~#################~~~~~~~~~~~~#############################################################################################################################################################################~~~~~~~~~~~~###############
+#############################################~~^~~~o~~~^~#################~~^~~~o~~~^~#############################################################################################################################################################################~~^~~~o~~~^~###############
+##############################################################################################################################################################################################################################################################################################`,
+`######################################################################################################################################################################################################################################################################################################################################################################
+#.....................................................................#####################............#####################................######################.................########################.............................................................................................................................########################.....#
+#.....................................................................#####################............#####################................######################.................########################................o............................................................................................................########################.....#
+#.....................................................................#####################............#####################................######################.................########################.............................................................................................................................########################.....#
+#.....................................................................#####################............#####################.......o........######################.................########################.............#####...........................................................................................................########################.....#
+#...............................o.........o.........o.................#####################............#####################................######################.................########################...........#######....................................o.........o.........o.........o..........................o.............########################.....#
+#.....................................................................#####################............#####################......####......######################.................########################.........#########...........................................................................................................########################.....#
+#...........................o.....................................o.....v....v....v....v.................v....v....v....v.........####........v....v....v....v.......................v....v....v....v....v..........#########...........................................................................................####..............v....v....v....v....v......#
+#...............................##...##...##...##...##...##.....................o................................o................####.................o.................o.....................o...............o..###########.................o..................##...##...##...##...##...##...##......................######.......o...............o................#
+#S...................^^^........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.................^.........^....C.................^.........^.....B.####^^.............^.........^.....C......................^.........^...........###########^^.....^^^...C......................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^..................########..C................^.........^.......E.#
+#####~~~~~~~~~~~~~###############################################################################^^^########################################################################^^^^#################################################################~~~~~~~~~~~~~#########################################~~~~~~~~~~~~~##################################################
+#####~~^~~~o~~~^~~###############################################################################################################################################################################################################################~~^~~~o~~~^~~#########################################~~^~~~o~~~^~~##################################################
+######################################################################################################################################################################################################################################################################################################################################################################`,
+`################################################################################################################################################################################################################################################################################################
+#....................................................................###########..........................................#########################.....................######################..........................#####################...###########....................................#
+#...........................o........................................###########..........................................#########################.....................######################..........................#####################...###########..........................o.........#
+#....................................................................###########..........................................#########################.....................######################..........................#####################...###########....................................#
+#........................#####.......................................###########..........................................#########################.....................######################..........................#####################...###########.......................#####........#
+#......................#######.......................................###########...o.........o.........o.........o........#########################.....................######################..........................#####################...###########.....................#######........#
+#.......o............#########.......................................vvvvvvvvvvv..........................................#########################.....................######################..........................#####################...vvvvvvvvvvv...................#########........#
+#....................#########.....................o........................................................................v....v....v....v....v.........................v....v....v....v................................v....v....v....v....................................#########........#
+#.....####.........###########.......o....................................o........##...##...##...##...##...##...##...................o............................................o................................o.............o..................o......................###########........#
+#S...######........###########^^.........^^^...C...................................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.............^.........^........C...^^^....^^^.............^.........^....................C................^.........^.............................C..###########^^....E.#
+#############^^^^#####################################~~~~~~~~~~~~~##############################################################################################################################~~~~~~~~~~~~~###############################################^^^^##^^^^#########################
+######################################################~~^~~~o~~~^~~##############################################################################################################################~~^~~~o~~~^~~##################################################################################
+################################################################################################################################################################################################################################################################################################`,
+`#############################################################################################################################################################################################################################################################################################################################################################################################
+#.....#######################..............................#####################.......................................................................................................###########....................##########################...........#########################........#######################.........................................................................#
+#.....#######################..............................#####################.......................................................................................................###########...........o........##########################...........#########################........#######################..................................................o......................#
+#.....#######################..............................#####################.......................................................................................................###########....................##########################...........#########################........#######################.........................................................................#
+#.....#######################...........o..................#####################.......................................................................................................###########........#####.......##########################...........#########################........#######################...............................................#####.....................#
+#.....#######################..............................#####################.......o.........o.........o.....................o...............o.........o.........o.................###########......#######.......##########################...........#########################........#######################........o.........o.........o................#######.............o.......#
+#.....#######################..........####................#####################...................................................................................................L...vvvvvvvvvvv....#########.......##########################...........#########################........#######################...........................................#########.....................#
+#.......v....v....v....v....v..........####......o...........v....v....v....v...................................................##....................................................................#########.........v....v....v....v....v................v....v....v....v....v......o.....v....v....v....v....v....o......................................#########...........####......#
+#................o...............o.....####..........................o.................##...##...##...##...##...##.............####..............##...##...##...##...##...##......###.......o.......###########....................o...................o...............o...............................o...................##...##...##...##...##...##......###########..........######.....#
+#S.............^.........^...........B.####^^.......................^.........^....C...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.........######...^^^...C...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...###...............###########^^..............^.........^.........C................^.........^......................^.........^...........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...###########^^....C..########..E.#
+####################################################^^^^################################################################^^^^#################################################################################################################################################################################################################################################################
+#############################################################################################################################################################################################################################################################################################################################################################################################
+#############################################################################################################################################################################################################################################################################################################################################################################################`,
+`######################################################################################################################################################################################################################################################################################################################################
+#..........############...##########################..................##########################..................................############............................................................................................................############...............................................................#
+#..........############...##########################..................##########################......................o...........############............................................................................................................############...............................................................#
+#..........############...##########################..................##########################..................................############............................................................................................................############...............................................................#
+#..........############...##########################..................##########################...................#####..........############................o...........................................................................................############...............................................................#
+#..........############...##########################..................##########################.................#######..........############.............................................o.........o.........o..........................................############...o.........o.........o...................o...................#
+#..........vvvvvvvvvvvv...##########################..................##########################...............#########..........vvvvvvvvvvvv...............####................................................................o........................vvvvvvvvvvvv....................................................o..........#
+#...........................v....v....v....v....v.................o.....v....v....v....v....v..................#########.......o.............................####..............................................................................................................................................####..................#
+#................o.....................o...........................................o......................o..###########................o....................####......o...................##...##...##...##...##...##..........###....o........................o........##...##...##...##...##...##..........######....####....o....#
+#S.................................^.........^..........^^^...C................^.........^...................###########^^......................C...^^^....B.####^^........................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...C..#####.....................................^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...C..########..######......E.#
+#####^^^^##########################################################################################^^^^###################################################################~~~~~~~~~~~~~~##################################################~~~~~~~~~~~~~~##############################################################################
+##########################################################################################################################################################################~~^~~~^o~~^~~~##################################################~~^~~~^o~~^~~~##############################################################################
+######################################################################################################################################################################################################################################################################################################################################`];
  const S={lv:Math.min(bncLevel,LV.length),lives:3,score:0,x:0,y:0,vx:0,vy:0,cp:null,ground:false,t:0,dead:0,win:0,camX:0,msg:'',msgT:0,inv:0};
  let M=[],rings=0,taken=0,ROWS=0,COLS=0;
  function load(){M=LV[S.lv-1].split('\n').map(r=>r.split(''));ROWS=M.length;COLS=M[0].length;rings=0;taken=0;
@@ -1935,7 +2348,7 @@ function Bounce(){
    if(ch==='C'&&Math.hypot(S.x-(cc+.5),S.y-(rr2+.5))<.8){M[rr2][cc]='c';S.cp=[cc+.5,rr2+.5];S.msg='Ponto de controle';S.msgT=1.2;S.score+=20}
    if(ch==='L'&&Math.hypot(S.x-(cc+.5),S.y-(rr2+.5))<.8){M[rr2][cc]='.';S.lives++;S.msg='+1 vida';S.msgT=1.2}
    if(ch==='E'&&Math.abs(S.x-(cc+.5))<.6&&Math.abs(S.y-(rr2+.5))<.7&&taken===rings){S.win=1;S.score+=200+S.lives*50;S.msg='Fase concluída!';S.msgT=2;
-    setTimeout(()=>{if(S.lv>=LV.length){bncLevel=1;try{localStorage.setItem('lt_bnc',1)}catch(e){}end(S.score,'Você zerou!',`Todas as ${LV.length} fases com ${S.score} pontos.`,'Jogar de novo');return}S.lv++;bncLevel=S.lv;try{localStorage.setItem('lt_bnc',S.lv)}catch(e){}S.win=0;load()},1600)}}
+    setTimeout(()=>{if(S.lv>=LV.length){bncLevel=1;try{localStorage.setItem(SK('lt_bnc'),1)}catch(e){}end(S.score,'Você zerou!',`Todas as ${LV.length} fases com ${S.score} pontos.`,'Jogar de novo');return}S.lv++;bncLevel=S.lv;try{localStorage.setItem(SK('lt_bnc'),S.lv)}catch(e){}S.win=0;load()},1600)}}
   const ts=tile(),vw=W/ts;S.camX+=((Math.max(0,Math.min(COLS-vw,S.x-vw*.4)))-S.camX)*Math.min(1,dt*6)},
  draw(){const ts=tile(),oy=Math.max(104,(H-ROWS*ts)/2-30),ox=-S.camX*ts;
   g.fillStyle='#8a2a14';g.fillRect(0,0,W,H);g.fillStyle='#bfe8ff';g.fillRect(Math.max(0,ox),oy,Math.min(W,COLS*ts),ROWS*ts);
@@ -1960,7 +2373,7 @@ function Bounce(){
 }
 
 /* ---------- Word search (English) ---------- */
-let wsLevel=1;try{wsLevel=+localStorage.getItem('lt_ws')||1}catch(e){}
+let wsLevel=1;try{wsLevel=+localStorage.getItem(SK('lt_ws'))||1}catch(e){}
 function WordSearch(){
  const THEMES={ANIMALS:'LION TIGER HORSE ZEBRA MONKEY RABBIT EAGLE SHARK WHALE SNAKE PANDA CAMEL MOUSE SHEEP GOAT',FRUITS:'APPLE MANGO GRAPE LEMON PEACH BANANA CHERRY ORANGE MELON PEAR KIWI PLUM PAPAYA GUAVA',COLORS:'RED BLUE GREEN BLACK WHITE YELLOW PURPLE ORANGE BROWN PINK GRAY SILVER GOLD',SPORTS:'SOCCER TENNIS GOLF BOXING HOCKEY RUGBY CYCLING SURFING KARATE SKIING ROWING BASEBALL',SCHOOL:'BOOK PENCIL TEACHER CLASS RULER ERASER PAPER DESK BOARD LESSON EXAM STUDENT',KITCHEN:'SPOON FORK KNIFE PLATE OVEN STOVE BOWL GLASS FRIDGE KETTLE PAN SINK',WEATHER:'RAIN SNOW WIND CLOUD STORM SUNNY FOGGY THUNDER HAIL FROST BREEZE',BODY:'HEAD HAND ARM LEG FOOT KNEE NOSE MOUTH EAR EYE HEART BRAIN FINGER',JOBS:'DOCTOR NURSE PILOT CHEF FARMER LAWYER DRIVER BAKER DENTIST SINGER ACTOR',OCEAN:'WAVE CORAL SHELL CRAB OCTOPUS DOLPHIN TIDE ISLAND BEACH SAND REEF',SPACE:'PLANET STAR MOON COMET ROCKET ORBIT GALAXY SATURN MARS EARTH VENUS',MUSIC:'GUITAR PIANO DRUMS VIOLIN SONG MELODY RHYTHM FLUTE BAND CHOIR NOTE',CLOTHES:'SHIRT JACKET DRESS SKIRT SHOES SOCKS HAT SCARF GLOVES COAT BOOTS',HOUSE:'DOOR WINDOW ROOF WALL FLOOR GARDEN KITCHEN BEDROOM GARAGE STAIRS',TRAVEL:'TICKET PLANE TRAIN HOTEL PASSPORT MAP LUGGAGE AIRPORT TOURIST',FOOD:'BREAD CHEESE BUTTER RICE PASTA SOUP SALAD STEAK PIZZA HONEY SUGAR'};
  const TK=Object.keys(THEMES),lv=wsLevel;
@@ -1982,7 +2395,7 @@ function WordSearch(){
  move(x,y){if(!S.sel)return;const c=cell(x,y);if(c&&line(S.sel.a,c))S.sel.b=c},
  up(){if(!S.sel)return;const L=line(S.sel.a,S.sel.b);S.sel=null;if(!L)return;
   for(const p of placed)if(!p.found&&((p.r===L.r&&p.c===L.c&&p.er===L.er&&p.ec===L.ec)||(p.r===L.er&&p.c===L.ec&&p.er===L.r&&p.ec===L.c))){p.found=true;p.col=HL[S.found%HL.length];S.found++;S.msg=p.w+'!';S.msgT=1;
-   if(S.found===placed.length){S.done=true;wsLevel=lv+1;try{localStorage.setItem('lt_ws',wsLevel)}catch(e){}setTimeout(()=>end(lv,'Level complete!',`You found all ${placed.length} words of ${theme}. Next: level ${lv+1}.`,'Next level'),900)}return}},
+   if(S.found===placed.length){S.done=true;wsLevel=lv+1;try{localStorage.setItem(SK('lt_ws'),wsLevel)}catch(e){}setTimeout(()=>end(lv,'Level complete!',`You found all ${placed.length} words of ${theme}. Next: level ${lv+1}.`,'Next level'),900)}return}},
  update(dt){S.t+=dt;S.msgT-=dt},
  draw(){const G=geo();g.fillStyle='#14213d';g.fillRect(0,0,W,H);
   g.font=font(20);g.textAlign='center';g.fillStyle='#ffd23f';g.fillText(`LEVEL ${lv} · ${theme}`,W/2,86);g.font='800 12px Nunito,sans-serif';g.fillStyle='#bcd';g.fillText(`${S.found}/${placed.length} words found`,W/2,106);
@@ -1997,7 +2410,7 @@ function WordSearch(){
 }
 
 /* ---------- Copos coloridos (water sort) ---------- */
-let wsortLevel=1;try{wsortLevel=+localStorage.getItem('lt_wsort')||1}catch(e){}
+let wsortLevel=1;try{wsortLevel=+localStorage.getItem(SK('lt_wsort'))||1}catch(e){}
 function WaterSort(){
  const COL=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#00acc1','#d81b60','#6d4c41','#7cb342','#3949ab','#9e9e9e'];
  const lv=wsortLevel,nc=Math.min(12,3+Math.floor((lv-1)/2)),CAP=4;
@@ -2010,7 +2423,7 @@ function WaterSort(){
  const pos=i=>{const G=geo(),r=Math.floor(i/G.per),c=i%G.per,inRow=Math.min(G.per,G.n-r*G.per),gx=(W-inRow*G.tw)/(inRow+1);return[gx+c*(G.tw+gx),G.y0+r*G.gy]};
  const topRun=t=>{if(!t.length)return 0;const v=t[t.length-1];let k=0;for(let i=t.length-1;i>=0&&t[i]===v;i--)k++;return k};
  function pour(a,b){const A=T[a],B=T[b];if(!A.length||B.length>=CAP)return false;const v=A[A.length-1];if(B.length&&B[B.length-1]!==v)return false;const k=Math.min(topRun(A),CAP-B.length);S.hist.push(T.map(x=>x.slice()));for(let i=0;i<k;i++)B.push(A.pop());S.moves++;S.anim={a,b,t:0,v};
-  if(solved(T)){S.done=true;wsortLevel=lv+1;try{localStorage.setItem('lt_wsort',wsortLevel)}catch(e){}setTimeout(()=>end(lv,'Fase concluída!',`Você separou as ${nc} cores em ${S.moves} jogadas. Próxima: fase ${lv+1}.`,'Próxima fase'),900)}return true}
+  if(solved(T)){S.done=true;wsortLevel=lv+1;try{localStorage.setItem(SK('lt_wsort'),wsortLevel)}catch(e){}setTimeout(()=>end(lv,'Fase concluída!',`Você separou as ${nc} cores em ${S.moves} jogadas. Próxima: fase ${lv+1}.`,'Próxima fase'),900)}return true}
  const btns=()=>{const w=(W-40)/3;return[{x:10,y:H-70,w,h:48,t:'Desfazer',f:()=>{if(S.hist.length){T=S.hist.pop();S.sel=-1}}},{x:20+w,y:H-70,w,h:48,t:'Reiniciar',f:()=>{T=start.map(x=>x.slice());if(S.extra)T.push([]);S.hist=[];S.sel=-1;S.moves=0}},{x:30+2*w,y:H-70,w,h:48,t:S.extra?'Tubo usado':'+1 tubo',f:()=>{if(!S.extra){S.extra=true;T.push([]);S.hist=[]}}}]};
  return{_s:S,hint:'Toque num tubo e depois em outro para despejar',
  down(x,y){if(S.done)return;for(const b of btns())if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h){b.f();return}
@@ -2163,8 +2576,8 @@ function Geo(){
  const S={state:'menu',mode:null,n:10,q:[],i:0,score:0,right:0,pick:-1,wait:0,t:0,timer:0,streak:0};
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const byName=n=>COUNTRIES.find(c=>c.n===n),rnd=a=>a[Math.floor(Math.random()*a.length)];
- let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('lt_geo_seen')||'[]'))}catch(e){}
- const saveSeen=()=>{try{localStorage.setItem('lt_geo_seen',JSON.stringify([...seen].slice(-2500)))}catch(e){}};
+ let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SK('lt_geo_seen'))||'[]'))}catch(e){}
+ const saveSeen=()=>{try{localStorage.setItem(SK('lt_geo_seen'),JSON.stringify([...seen].slice(-2500)))}catch(e){}};
  const others=(correct,pool,n=3)=>shuf([...new Set(pool)].filter(x=>x!==correct)).slice(0,n);
  const COUNT={flag:COUNTRIES.length,cap:COUNTRIES.length*2,cont:COUNTRIES.filter(c=>CONT_OF[c.c]).length,uf:UFS.length*2,land:LANDMARKS.length,dish:DISHES.length,triv:TRIVIA.length};
  const total=Object.values(COUNT).reduce((a,b)=>a+b,0);
