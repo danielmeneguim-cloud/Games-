@@ -177,6 +177,8 @@ const HEROES=[
  {id:'urso',n:'Neve',d:'Urso polar',c:'#f3f6fa',c2:'#ffffff',c3:'#c9d2dc'}];
 for(const h of HEROES){for(const k of['perk','pow','def','jmp','lives','kspd','shot','balls','magnet','coin2','keepslow','gkfast','flick','sweep','shield','gap','spd','cheese','sniff','fly','city'])delete h[k];h.pow=1;h.def=1;h.jmp=1;h.lives=3}
 const GAMES=[
+ {id:'cine',n:'Cinema & Séries',d:'Mais de 800 perguntas sobre filmes, séries, atores e diretores.',u:'pts',svg:'<rect width="64" height="64" fill="#1a0f1f"/><rect x="8" y="22" width="48" height="32" rx="3" fill="#c62828"/><path d="M8 14l46-6 2 10-46 6z" fill="#fff"/><path d="M14 13l6 9M26 11l6 9M38 10l6 9" stroke="#111" stroke-width="4"/><polygon points="27,30 27,46 41,38" fill="#fff"/>'},
+ {id:'bj',n:'21',d:'Blackjack contra a banca: chegue a 21 sem estourar.',u:'fichas',svg:'<rect width="64" height="64" fill="#145c28"/><rect x="8" y="12" width="26" height="38" rx="4" fill="#fffdf6" transform="rotate(-10 21 31)"/><rect x="28" y="12" width="26" height="38" rx="4" fill="#fffdf6" transform="rotate(10 41 31)"/><text x="18" y="34" font-size="16" font-weight="900" fill="#1a1030" font-family="sans-serif" transform="rotate(-10 21 31)">A</text><text x="36" y="34" font-size="14" font-weight="900" fill="#d62839" font-family="sans-serif" transform="rotate(10 41 31)">K</text><text x="32" y="60" font-size="11" font-weight="900" text-anchor="middle" fill="#ffd23f" font-family="sans-serif">21</text>'},
  {id:'j2048',n:'2048',d:'Deslize e junte os números iguais até chegar ao 2048.',u:'pts',svg:'<rect width="64" height="64" fill="#bbada0"/><rect x="6" y="6" width="24" height="24" rx="3" fill="#edc22e"/><rect x="34" y="6" width="24" height="24" rx="3" fill="#f59563"/><rect x="6" y="34" width="24" height="24" rx="3" fill="#eee4da"/><rect x="34" y="34" width="24" height="24" rx="3" fill="#f65e3b"/><text x="18" y="23" font-size="10" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">2048</text><text x="46" y="23" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">16</text><text x="18" y="51" font-size="14" font-weight="900" text-anchor="middle" fill="#776e65" font-family="sans-serif">2</text><text x="46" y="51" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">64</text>'},
  {id:'bounce',n:'Bounce',d:'Plataforma clássica com 40 fases: role a bola vermelha, passe pelos aros e chegue à saída.',u:'pts',svg:'<rect width="64" height="64" fill="#bfe8ff"/><rect y="44" width="64" height="20" fill="#c4391f"/><path d="M0 50h64M0 57h64M10 44v6M26 44v6M42 44v6M58 44v6M18 50v7M34 50v7M50 50v7" stroke="#7a1f10" stroke-width="1.5"/><ellipse cx="46" cy="24" rx="4" ry="10" fill="none" stroke="#f2c230" stroke-width="3"/><circle cx="22" cy="33" r="10" fill="#e53935"/><ellipse cx="18" cy="29" rx="3" ry="2" fill="#fff9"/>'},
  {id:'wsearch',n:'Word Search',d:'Find the hidden English words. New theme every level.',u:'nível',svg:'<rect width="64" height="64" fill="#14213d"/><rect x="6" y="6" width="52" height="52" rx="5" fill="#fdf6e3"/><rect x="10" y="14" width="44" height="10" rx="5" fill="#4dabf7aa"/><text x="32" y="22" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">W O R D</text><text x="32" y="38" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">K A Q T</text><text x="32" y="52" font-size="9" font-weight="900" text-anchor="middle" fill="#1d2b4f" font-family="sans-serif">P L E X</text>'},
@@ -200,7 +202,7 @@ const GAMES=[
  {id:'pulo',n:'Pulo nas nuvens',d:'Suba de plataforma em plataforma.',u:'pts',
   svg:'<rect width="64" height="64" fill="#2b6fd6"/><rect x="8" y="50" width="22" height="6" rx="3" fill="#7cf29a"/><rect x="34" y="34" width="22" height="6" rx="3" fill="#5fd3ff"/><rect x="12" y="16" width="22" height="6" rx="3" fill="#7cf29a"/><circle cx="44" cy="20" r="7" fill="#b84dff" stroke="#1a1030" stroke-width="3"/>'}];
 
-let sel=0,best={j2048:0,bounce:0,wsearch:0,wsort:0,geo:0,arco:0,golfe:0,basquete:0,pontos:0,poker:0,zigzag:0,truco:0,botao:0,curling:0,surf:0,penalti:0,sinuca:0,vidro:0,corrida:0,luta:0,pulo:0,tiro:0,quebra:0,voo:0,fuga:0,defesa:0,detetive:0},streak=0;
+let sel=0,best={cine:0,bj:0,j2048:0,bounce:0,wsearch:0,wsort:0,geo:0,arco:0,golfe:0,basquete:0,pontos:0,poker:0,zigzag:0,truco:0,botao:0,curling:0,surf:0,penalti:0,sinuca:0,vidro:0,corrida:0,luta:0,pulo:0,tiro:0,quebra:0,voo:0,fuga:0,defesa:0,detetive:0},streak=0;
 try{const s=JSON.parse(localStorage.getItem(SK('ligaturbo'))||'{}');if(s.best)best={...best,...s.best};if(s.sel!=null&&HEROES[s.sel])sel=s.sel}catch(e){}
 function save(){try{localStorage.setItem(SK('ligaturbo'),JSON.stringify({best,sel}))}catch(e){}}
 
@@ -310,6 +312,8 @@ function hubLoop(ts){
 }
 
 const RULES={
+ cine:["Escolha o tema: Filmes, Séries, Curiosidades ou Misturado, e quantas perguntas quer (10, 20, 50 ou 100).", "Há perguntas sobre quem dirigiu, em que ano saiu, quem interpretou cada personagem, em que filme ou série ele aparece, onde a série se passa, prêmios e plataformas.", "Cada pergunta tem 4 opções e 15 segundos. Acerto vale 100 pontos, mais bônus pelo tempo e por acertos seguidos.", "O jogo guarda as perguntas que você já viu e dá preferência às novas."],
+ bj:["Você joga contra a banca e começa com 1000 fichas. Toque nas fichas para apostar e depois em Distribuir.", "Cada um recebe 2 cartas; uma carta da banca fica virada. Cartas de 2 a 10 valem o número, J, Q e K valem 10 e o Ás vale 11 ou 1.", "Pedir: recebe mais uma carta. Parar: fica com o que tem. Dobrar: dobra a aposta, recebe só mais uma carta e para.", "Passou de 21, estourou e perdeu. A banca compra até ter 17 ou mais. Ganha quem chegar mais perto de 21.", "Blackjack (Ás com uma carta de 10 nas duas primeiras) paga 3 para 2. Vitória normal paga 1 para 1; empate devolve a aposta.", "Chegue a 5000 fichas para quebrar a banca. Se as fichas acabarem, fim de jogo."],
  j2048:["Deslize o dedo para cima, baixo, esquerda ou direita: todas as peças andam para esse lado.", "Duas peças com o mesmo número se juntam numa só, com a soma (2+2=4, 4+4=8...).", "Depois de cada jogada aparece uma nova peça 2 ou 4.", "Chegue à peça 2048! Você pode continuar depois disso. O jogo acaba quando não houver mais jogadas."],
  bounce:["Use ◀ e ▶ para rolar a bola vermelha e o botão Pular para quicar.", "Passe por dentro de todos os aros amarelos da fase: eles ficam cinza quando você passa. A saída só abre depois de todos.", "Espinhos no chão e no teto tiram uma vida. O cristal azul é o ponto de controle: você volta para ele quando perde uma vida.", "Na água a bola afunda devagar e fica mais lenta: aperte Pular para nadar para cima. O bloco verde é uma mola que joga a bola bem alto. A bolinha vermelha com + dá uma vida extra.", "São 40 fases longas e cada vez mais difíceis, com plataformas sobre espinhos, túneis com espinhos no teto, piscinas fundas e escaladas. O jogo lembra a fase em que você parou."],
  wsearch:["Find all the English words hidden in the grid. The words are listed below the grid.", "Drag your finger from the first letter to the last letter of a word.", "Words can go across, down and, in higher levels, diagonally and backwards.", "Each level has a new theme (animals, fruits, colors...) and the grid gets bigger. The game remembers your level."],
@@ -331,14 +335,14 @@ const RULES={
  pontos:["Cada cor aparece em 2 pontos. Ligue os pares da mesma cor arrastando o dedo pelos quadrados.","As linhas não podem se cruzar. Se passar por cima de outra linha, ela é cortada.","Para vencer, ligue todos os pares e preencha todos os quadrados do tabuleiro.","Desfazer volta o último traço, Reiniciar limpa o nível e Dica mostra o caminho certo de uma cor (você ganha 1 dica a cada nível).","Os níveis vão ficando maiores: 5x5, 6x6, 7x7 e 8x8. Seu progresso fica salvo."],
  poker:["Escolha jogar com 2 jogadores (você contra 1) ou com 4 (você contra 3 rivais). Todos começam com 1000 fichas.","Cada jogador recebe 2 cartas fechadas. Na mesa saem 5 cartas comunitárias: 3 no flop, 1 no turn e 1 no river.","Antes de cada mão, dois jogadores apostam os blinds (pequeno e grande). Os blinds sobem a cada 6 mãos.","Na sua vez: Desistir (larga a mão), Passar (se ninguém apostou), Pagar (iguala a aposta) ou Aumentar.","Painel SEU JOGO: mostra a cada rodada o que você tem (par, trinca, flush...), se falta uma carta para flush ou sequência e sua chance de vencer.","Vence quem formar o melhor jogo de 5 cartas. Da mais fraca para a mais forte: carta alta, um par, dois pares, trinca, sequência, flush, full house, quadra, straight flush.","Quem vai all-in só disputa o que conseguiu cobrir; o resto vira pote paralelo entre os outros.","Ganha quem ficar com todas as fichas. Se as suas acabarem, você perde."]};
 let introId='';
-const PROG={bounce:{k:'lt_bnc',t:'Fase',reset:()=>{bncLevel=1}},wsearch:{k:'lt_ws',t:'Level',reset:()=>{wsLevel=1}},wsort:{k:'lt_wsort',t:'Fase',reset:()=>{wsortLevel=1}},pontos:{k:'lt_flow',t:'Nível',reset:()=>{flowLevel=1}},geo:{k:'lt_geo_seen',t:'perguntas vistas',list:1,reset:()=>{}}};
+const PROG={bounce:{k:'lt_bnc',t:'Fase',reset:()=>{bncLevel=1}},wsearch:{k:'lt_ws',t:'Level',reset:()=>{wsLevel=1}},wsort:{k:'lt_wsort',t:'Fase',reset:()=>{wsortLevel=1}},pontos:{k:'lt_flow',t:'Nível',reset:()=>{flowLevel=1}},geo:{k:'lt_geo_seen',t:'perguntas vistas',list:1,reset:()=>{}},cine:{k:'lt_cine_seen',t:'perguntas vistas',list:1,reset:()=>{}}};
 const SKs=n=>k=>n===1?k:'s'+n+'_'+k;
 function progOf(id,n){const P=PROG[id];try{const v=localStorage.getItem(SKs(n)(P.k));if(!v)return 0;return P.list?JSON.parse(v).length:+v}catch(e){return 0}}
-function slotSummary(n){const L=[];const nm={bounce:'Bounce',wsearch:'Word Search',wsort:'Copos coloridos',pontos:'Ligue os pontos',geo:'Volta ao mundo'};
+function slotSummary(n){const L=[];const nm={cine:'Cinema & Séries',bounce:'Bounce',wsearch:'Word Search',wsort:'Copos coloridos',pontos:'Ligue os pontos',geo:'Volta ao mundo'};
  for(const id in PROG){const v=progOf(id,n);if(v>(PROG[id].list?0:1))L.push(PROG[id].list?`${nm[id]}: ${v} perguntas vistas`:`${nm[id]}: ${PROG[id].t.toLowerCase()} ${v}`)}
  let rec=0;try{const b=JSON.parse(localStorage.getItem(SKs(n)('ligaturbo'))||'{}').best||{};rec=Object.values(b).filter(x=>x>0).length}catch(e){}
  if(rec)L.push(`Recordes em ${rec} jogo${rec>1?'s':''}`);return L}
-const ALLK=['ligaturbo','lt_bnc','lt_flow','lt_geo_seen','lt_mesa','lt_ws','lt_wsort','lt_zzcor'];
+const ALLK=['lt_cine_seen','ligaturbo','lt_bnc','lt_flow','lt_geo_seen','lt_mesa','lt_ws','lt_wsort','lt_zzcor'];
 function renderSaves(){const box=$('#slist');box.textContent='';for(const n of[1,2,3]){const L=slotSummary(n),d=document.createElement('div');d.className='sl'+(n===SLOT?' cur':'');
   const h=document.createElement('h3');h.textContent=`Slot ${n}`+(n===SLOT?' · em uso':'');d.append(h);const ul=document.createElement('ul');for(const t of L.length?L:['Vazio: nenhum progresso ainda']){const li=document.createElement('li');li.textContent=t;ul.append(li)}d.append(ul);
   const row=document.createElement('div');row.className='row';const u=document.createElement('button');u.textContent=n===SLOT?'Continuar':'Usar este slot';u.onclick=()=>{if(n===SLOT){$('#saves').hidden=true;return}try{localStorage.setItem('lt_slot',n)}catch(e){}location.reload()};
@@ -363,7 +367,7 @@ const refit=()=>{if(!$('#play').hidden)fit()};addEventListener('resize',refit);w
 function start(id){
  cancelAnimationFrame(hubRaf);cancelAnimationFrame(raf);for(const k in btn)btn[k]=0;
  $('#hub').hidden=true;$('#play').hidden=false;document.body.style.overflow='hidden';$('#modal').hidden=true;over=false;curId=id;dprCap=id==='corrida'?1.25:2;fit();
- cur={corrida:Corrida,pulo:Pulo,voo:Voo,surf:Surf,vidro:Vidro,sinuca:Sinuca,botao:Botao,curling:Curling,truco:Truco,zigzag:Zigzag,arco:Arco,golfe:Golfe,basquete:Basquete,pontos:Pontos,poker:Poker,j2048:J2048,bounce:Bounce,wsearch:WordSearch,wsort:WaterSort,geo:Geo}[id]();window.__lt=cur;
+ cur={corrida:Corrida,pulo:Pulo,voo:Voo,surf:Surf,vidro:Vidro,sinuca:Sinuca,botao:Botao,curling:Curling,truco:Truco,zigzag:Zigzag,arco:Arco,golfe:Golfe,basquete:Basquete,pontos:Pontos,poker:Poker,j2048:J2048,cine:Cine,bj:Blackjack,bounce:Bounce,wsearch:WordSearch,wsort:WaterSort,geo:Geo}[id]();window.__lt=cur;
  $('#pad').hidden=!['corrida','pulo','luta','bounce'].includes(id);$('#pad').classList.toggle('solo',id!=='luta'&&id!=='bounce');$('#pad').classList.toggle('bnc',id==='bounce');$('#pad button[data-k=b]').textContent=id==='bounce'?'Pular':'Defesa';$('#pad').classList.toggle('kart',id==='corrida');$('#extra').textContent='';
  const hn=$('#hint');hn.textContent=cur.hint;hn.style.opacity=1;setTimeout(()=>hn.style.opacity=0,3200);
  last=performance.now();raf=requestAnimationFrame(loop);
@@ -2626,6 +2630,367 @@ function Geo(){
    const t=q.opts[b.i];g.font=font(Math.min(19,(b.w-30)/t.length*1.9));g.fillStyle=st===3?'#ffffff88':'#fff';g.fillText(t,b.x+b.w/2,b.y+b.h/2+7)}
   if(S.pick>=0&&q.rcc)drawFlag(q.rcc,W/2,H*.395,56)
   $('#score').textContent=`${S.right} acertos`;$('#extra').textContent='';
+ }};
+}
+
+/* ---------- Cinema & Séries ---------- */
+const FILMS=`O Poderoso Chefão|1972|Francis Ford Coppola|Marlon Brando|Vito Corleone
+Titanic|1997|James Cameron|Leonardo DiCaprio|Jack Dawson
+Avatar|2009|James Cameron|Sam Worthington|Jake Sully
+Jurassic Park|1993|Steven Spielberg|Sam Neill|Alan Grant
+Tubarão|1975|Steven Spielberg|Roy Scheider|Martin Brody
+E.T. – O Extraterrestre|1982|Steven Spielberg|Henry Thomas|Elliott
+De Volta para o Futuro|1985|Robert Zemeckis|Michael J. Fox|Marty McFly
+Forrest Gump|1994|Robert Zemeckis|Tom Hanks|Forrest Gump
+Náufrago|2000|Robert Zemeckis|Tom Hanks|Chuck Noland
+O Resgate do Soldado Ryan|1998|Steven Spielberg|Tom Hanks|Capitão Miller
+Matrix|1999|Lana e Lilly Wachowski|Keanu Reeves|Neo
+Pulp Fiction|1994|Quentin Tarantino|John Travolta|Vincent Vega
+Kill Bill: Volume 1|2003|Quentin Tarantino|Uma Thurman|A Noiva
+Bastardos Inglórios|2009|Quentin Tarantino|Brad Pitt|Aldo Raine
+Django Livre|2012|Quentin Tarantino|Jamie Foxx|Django
+O Cavaleiro das Trevas|2008|Christopher Nolan|Christian Bale|Bruce Wayne
+A Origem|2010|Christopher Nolan|Leonardo DiCaprio|Dom Cobb
+Interestelar|2014|Christopher Nolan|Matthew McConaughey|Cooper
+Oppenheimer|2023|Christopher Nolan|Cillian Murphy|J. Robert Oppenheimer
+Amnésia|2000|Christopher Nolan|Guy Pearce|Leonard Shelby
+Gladiador|2000|Ridley Scott|Russell Crowe|Maximus
+Alien, o Oitavo Passageiro|1979|Ridley Scott|Sigourney Weaver|Ellen Ripley
+Blade Runner|1982|Ridley Scott|Harrison Ford|Rick Deckard
+Perdido em Marte|2015|Ridley Scott|Matt Damon|Mark Watney
+Star Wars: Uma Nova Esperança|1977|George Lucas|Mark Hamill|Luke Skywalker
+Os Caçadores da Arca Perdida|1981|Steven Spielberg|Harrison Ford|Indiana Jones
+O Senhor dos Anéis: A Sociedade do Anel|2001|Peter Jackson|Elijah Wood|Frodo
+Harry Potter e a Pedra Filosofal|2001|Chris Columbus|Daniel Radcliffe|Harry Potter
+O Exterminador do Futuro 2|1991|James Cameron|Arnold Schwarzenegger|T-800
+Rocky, um Lutador|1976|John G. Avildsen|Sylvester Stallone|Rocky Balboa
+Rambo: Programado para Matar|1982|Ted Kotcheff|Sylvester Stallone|John Rambo
+Taxi Driver|1976|Martin Scorsese|Robert De Niro|Travis Bickle
+Os Bons Companheiros|1990|Martin Scorsese|Ray Liotta|Henry Hill
+O Lobo de Wall Street|2013|Martin Scorsese|Leonardo DiCaprio|Jordan Belfort
+Os Infiltrados|2006|Martin Scorsese|Matt Damon|Colin Sullivan
+Clube da Luta|1999|David Fincher|Brad Pitt|Tyler Durden
+Seven – Os Sete Crimes Capitais|1995|David Fincher|Morgan Freeman|Detetive Somerset
+A Rede Social|2010|David Fincher|Jesse Eisenberg|Mark Zuckerberg
+Garota Exemplar|2014|David Fincher|Rosamund Pike|Amy Dunne
+O Silêncio dos Inocentes|1991|Jonathan Demme|Anthony Hopkins|Hannibal Lecter
+Um Sonho de Liberdade|1994|Frank Darabont|Tim Robbins|Andy Dufresne
+À Espera de um Milagre|1999|Frank Darabont|Michael Clarke Duncan|John Coffey
+Psicose|1960|Alfred Hitchcock|Anthony Perkins|Norman Bates
+Um Corpo que Cai|1958|Alfred Hitchcock|James Stewart|Scottie Ferguson
+O Iluminado|1980|Stanley Kubrick|Jack Nicholson|Jack Torrance
+2001: Uma Odisseia no Espaço|1968|Stanley Kubrick|Keir Dullea|Dave Bowman
+Laranja Mecânica|1971|Stanley Kubrick|Malcolm McDowell|Alex DeLarge
+Cidade de Deus|2002|Fernando Meirelles|Alexandre Rodrigues|Buscapé
+Tropa de Elite|2007|José Padilha|Wagner Moura|Capitão Nascimento
+Central do Brasil|1998|Walter Salles|Fernanda Montenegro|Dora
+Ainda Estou Aqui|2024|Walter Salles|Fernanda Torres|Eunice Paiva
+O Auto da Compadecida|2000|Guel Arraes|Matheus Nachtergaele|João Grilo
+Parasita|2019|Bong Joon-ho|Song Kang-ho|Kim Ki-taek
+A Viagem de Chihiro|2001|Hayao Miyazaki||Chihiro
+O Rei Leão|1994|Roger Allers e Rob Minkoff||Simba
+Toy Story|1995|John Lasseter||Woody
+Procurando Nemo|2003|Andrew Stanton||Marlin
+Shrek|2001|Andrew Adamson e Vicky Jenson||Burro
+Up – Altas Aventuras|2009|Pete Docter||Carl Fredricksen
+Divertida Mente|2015|Pete Docter||Alegria
+Frozen: Uma Aventura Congelante|2013|Chris Buck e Jennifer Lee||Elsa
+Os Incríveis|2004|Brad Bird||Sr. Incrível
+Ratatouille|2007|Brad Bird||Remy
+WALL-E|2008|Andrew Stanton||EVA
+Vingadores: Ultimato|2019|Anthony e Joe Russo|Chris Evans|Steve Rogers
+Homem de Ferro|2008|Jon Favreau|Robert Downey Jr.|Tony Stark
+Pantera Negra|2018|Ryan Coogler|Chadwick Boseman|T'Challa
+Coringa|2019|Todd Phillips|Joaquin Phoenix|Arthur Fleck
+Mad Max: Estrada da Fúria|2015|George Miller|Charlize Theron|Furiosa
+Duna|2021|Denis Villeneuve|Timothée Chalamet|Paul Atreides
+A Chegada|2016|Denis Villeneuve|Amy Adams|Louise Banks
+La La Land: Cantando Estações|2016|Damien Chazelle|Ryan Gosling|Sebastian
+Whiplash: Em Busca da Perfeição|2014|Damien Chazelle|J. K. Simmons|Terence Fletcher
+O Grande Hotel Budapeste|2014|Wes Anderson|Ralph Fiennes|Gustave H.
+Tudo em Todo o Lugar ao Mesmo Tempo|2022|Daniel Kwan e Daniel Scheinert|Michelle Yeoh|Evelyn Wang
+Barbie|2023|Greta Gerwig|Ryan Gosling|Ken
+Top Gun: Maverick|2022|Joseph Kosinski|Tom Cruise|Pete "Maverick" Mitchell
+Missão: Impossível|1996|Brian De Palma|Tom Cruise|Ethan Hunt
+Esqueceram de Mim|1990|Chris Columbus|Macaulay Culkin|Kevin McCallister
+Uma Linda Mulher|1990|Garry Marshall|Julia Roberts|Vivian Ward
+Ghost: Do Outro Lado da Vida|1990|Jerry Zucker|Whoopi Goldberg|Oda Mae Brown
+Dirty Dancing: Ritmo Quente|1987|Emile Ardolino|Patrick Swayze|Johnny Castle
+Curtindo a Vida Adoidado|1986|John Hughes|Matthew Broderick|Ferris Bueller
+Os Caça-Fantasmas|1984|Ivan Reitman|Bill Murray|Peter Venkman
+Feitiço do Tempo|1993|Harold Ramis|Bill Murray|Phil Connors
+O Máskara|1994|Chuck Russell|Jim Carrey|Stanley Ipkiss
+O Show de Truman|1998|Peter Weir|Jim Carrey|Truman Burbank
+Sociedade dos Poetas Mortos|1989|Peter Weir|Robin Williams|John Keating
+Gênio Indomável|1997|Gus Van Sant|Matt Damon|Will Hunting
+Uma Mente Brilhante|2001|Ron Howard|Russell Crowe|John Nash
+Apollo 13|1995|Ron Howard|Tom Hanks|Jim Lovell
+Coração Valente|1995|Mel Gibson|Mel Gibson|William Wallace
+Dança com Lobos|1990|Kevin Costner|Kevin Costner|John Dunbar
+Os Imperdoáveis|1992|Clint Eastwood|Clint Eastwood|William Munny
+Menina de Ouro|2004|Clint Eastwood|Hilary Swank|Maggie Fitzgerald
+O Pianista|2002|Roman Polanski|Adrien Brody|Władysław Szpilman
+A Lista de Schindler|1993|Steven Spielberg|Liam Neeson|Oskar Schindler
+Busca Implacável|2008|Pierre Morel|Liam Neeson|Bryan Mills
+O Diabo Veste Prada|2006|David Frankel|Meryl Streep|Miranda Priestly
+Mamma Mia!|2008|Phyllida Lloyd|Meryl Streep|Donna
+Jogos Vorazes|2012|Gary Ross|Jennifer Lawrence|Katniss Everdeen
+Crepúsculo|2008|Catherine Hardwicke|Kristen Stewart|Bella Swan
+Piratas do Caribe: A Maldição do Pérola Negra|2003|Gore Verbinski|Johnny Depp|Jack Sparrow
+Edward Mãos de Tesoura|1990|Tim Burton|Johnny Depp|Edward
+Batman|1989|Tim Burton|Jack Nicholson|Coringa
+Os Goonies|1985|Richard Donner|Sean Astin|Mikey
+Superman: O Filme|1978|Richard Donner|Christopher Reeve|Clark Kent
+Velozes e Furiosos|2001|Rob Cohen|Vin Diesel|Dominic Toretto
+Duro de Matar|1988|John McTiernan|Bruce Willis|John McClane
+O Sexto Sentido|1999|M. Night Shyamalan|Haley Joel Osment|Cole Sear
+Pânico|1996|Wes Craven|Neve Campbell|Sidney Prescott
+Corra!|2017|Jordan Peele|Daniel Kaluuya|Chris Washington
+O Exorcista|1973|William Friedkin|Linda Blair|Regan
+Bohemian Rhapsody|2018|Bryan Singer|Rami Malek|Freddie Mercury
+O Rei do Show|2017|Michael Gracey|Hugh Jackman|P. T. Barnum
+Os Miseráveis|2012|Tom Hooper|Hugh Jackman|Jean Valjean
+O Discurso do Rei|2010|Tom Hooper|Colin Firth|Rei George VI
+Nomadland|2020|Chloé Zhao|Frances McDormand|Fern
+Fargo|1996|Joel e Ethan Coen|Frances McDormand|Marge Gunderson
+Onde os Fracos Não Têm Vez|2007|Joel e Ethan Coen|Javier Bardem|Anton Chigurh
+O Grande Lebowski|1998|Joel e Ethan Coen|Jeff Bridges|O Cara (The Dude)
+O Regresso|2015|Alejandro G. Iñárritu|Leonardo DiCaprio|Hugh Glass
+Birdman|2014|Alejandro G. Iñárritu|Michael Keaton|Riggan Thomson
+Gravidade|2013|Alfonso Cuarón|Sandra Bullock|Ryan Stone
+O Labirinto do Fauno|2006|Guillermo del Toro|Ivana Baquero|Ofélia
+A Forma da Água|2017|Guillermo del Toro|Sally Hawkins|Elisa Esposito
+Pequena Miss Sunshine|2006|Jonathan Dayton e Valerie Faris|Abigail Breslin|Olive Hoover
+Cisne Negro|2010|Darren Aronofsky|Natalie Portman|Nina Sayers
+Uma Noite no Museu|2006|Shawn Levy|Ben Stiller|Larry Daley
+Click|2006|Frank Coraci|Adam Sandler|Michael Newman
+Se Beber, Não Case!|2009|Todd Phillips|Zach Galifianakis|Alan
+Nasce uma Estrela|2018|Bradley Cooper|Lady Gaga|Ally
+Homem-Aranha|2002|Sam Raimi|Tobey Maguire|Peter Parker
+Mulher-Maravilha|2017|Patty Jenkins|Gal Gadot|Diana Prince
+Guardiões da Galáxia|2014|James Gunn|Chris Pratt|Peter Quill
+Logan|2017|James Mangold|Hugh Jackman|Logan
+Thor: Ragnarok|2017|Taika Waititi|Chris Hemsworth|Thor
+John Wick: De Volta ao Jogo|2014|Chad Stahelski|Keanu Reeves|John Wick
+Kingsman: Serviço Secreto|2014|Matthew Vaughn|Taron Egerton|Eggsy
+007: Cassino Royale|2006|Martin Campbell|Daniel Craig|James Bond
+Um Lugar Silencioso|2018|John Krasinski|Emily Blunt|Evelyn Abbott
+It: A Coisa|2017|Andy Muschietti|Bill Skarsgård|Pennywise
+Invocação do Mal|2013|James Wan|Vera Farmiga|Lorraine Warren
+Jogos Mortais|2004|James Wan|Tobin Bell|Jigsaw
+Bad Boys|1995|Michael Bay|Will Smith|Mike Lowrey
+Homens de Preto|1997|Barry Sonnenfeld|Tommy Lee Jones|Agente K
+Independence Day|1996|Roland Emmerich|Will Smith|Steven Hiller
+À Procura da Felicidade|2006|Gabriele Muccino|Will Smith|Chris Gardner
+O Lado Bom da Vida|2012|David O. Russell|Jennifer Lawrence|Tiffany
+Nosso Lar|2010|Wagner de Assis|Renato Prieto|André Luiz
+Minha Mãe é uma Peça|2013|André Pellenz|Paulo Gustavo|Dona Hermínia
+Que Horas Ela Volta?|2015|Anna Muylaert|Regina Casé|Val
+Bacurau|2019|Kleber Mendonça Filho e Juliano Dornelles|Sônia Braga|Domingas`.split('\n').map(l=>l.split('|'));
+const SERIES=`Friends|1994|Marta Kauffman e David Crane|Jennifer Aniston|Rachel Green|Nova York
+Breaking Bad|2008|Vince Gilligan|Bryan Cranston|Walter White|Albuquerque
+Better Call Saul|2015|Vince Gilligan e Peter Gould|Bob Odenkirk|Saul Goodman|Albuquerque
+Game of Thrones|2011|David Benioff e D. B. Weiss|Emilia Clarke|Daenerys Targaryen|
+House of the Dragon|2022|Ryan Condal e George R. R. Martin|Matt Smith|Daemon Targaryen|
+Stranger Things|2016|Irmãos Duffer|Millie Bobby Brown|Eleven|Hawkins
+The Office|2005|Greg Daniels|Steve Carell|Michael Scott|Scranton
+Seinfeld|1989|Larry David e Jerry Seinfeld|Jerry Seinfeld|Jerry|Nova York
+Os Simpsons|1989|Matt Groening||Homer Simpson|Springfield
+Família Soprano|1999|David Chase|James Gandolfini|Tony Soprano|Nova Jersey
+Lost|2004|J. J. Abrams, Damon Lindelof e Jeffrey Lieber|Matthew Fox|Jack Shephard|
+Prison Break|2005|Paul Scheuring|Wentworth Miller|Michael Scofield|
+Dr. House|2004|David Shore|Hugh Laurie|Gregory House|Princeton
+Grey's Anatomy|2005|Shonda Rhimes|Ellen Pompeo|Meredith Grey|Seattle
+The Big Bang Theory|2007|Chuck Lorre e Bill Prady|Jim Parsons|Sheldon Cooper|Pasadena
+How I Met Your Mother|2005|Carter Bays e Craig Thomas|Josh Radnor|Ted Mosby|Nova York
+La Casa de Papel|2017|Álex Pina|Álvaro Morte|O Professor|Madri
+Round 6|2021|Hwang Dong-hyuk|Lee Jung-jae|Seong Gi-hun|Seul
+The Crown|2016|Peter Morgan|Claire Foy|Elizabeth II|Londres
+Peaky Blinders|2013|Steven Knight|Cillian Murphy|Thomas Shelby|Birmingham
+The Walking Dead|2010|Frank Darabont|Andrew Lincoln|Rick Grimes|
+Dexter|2006|James Manos Jr.|Michael C. Hall|Dexter Morgan|Miami
+Sherlock|2010|Steven Moffat e Mark Gatiss|Benedict Cumberbatch|Sherlock Holmes|Londres
+Wandinha|2022|Alfred Gough e Miles Millar|Jenna Ortega|Wandinha Addams|
+The Last of Us|2023|Craig Mazin e Neil Druckmann|Pedro Pascal|Joel Miller|
+The Mandalorian|2019|Jon Favreau|Pedro Pascal|Din Djarin|
+Narcos|2015|Chris Brancato, Carlo Bernard e Doug Miro|Wagner Moura|Pablo Escobar|Medellín
+Mad Men|2007|Matthew Weiner|Jon Hamm|Don Draper|Nova York
+Chernobyl|2019|Craig Mazin|Jared Harris|Valery Legasov|
+Dark|2017|Baran bo Odar e Jantje Friese|Louis Hofmann|Jonas Kahnwald|Winden
+Succession|2018|Jesse Armstrong|Brian Cox|Logan Roy|Nova York
+The Bear|2022|Christopher Storer|Jeremy Allen White|Carmy Berzatto|Chicago
+Ted Lasso|2020|Bill Lawrence e Jason Sudeikis|Jason Sudeikis|Ted Lasso|Londres
+Bridgerton|2020|Chris Van Dusen|Phoebe Dynevor|Daphne Bridgerton|Londres
+Todo Mundo Odeia o Chris|2005|Chris Rock e Ali LeRoi|Tyler James Williams|Chris|Brooklyn
+Um Maluco no Pedaço|1990|Andy e Susan Borowitz|Will Smith|Will|Bel-Air
+Two and a Half Men|2003|Chuck Lorre e Lee Aronsohn|Charlie Sheen|Charlie Harper|Malibu
+Modern Family|2009|Christopher Lloyd e Steven Levitan|Ed O'Neill|Jay Pritchett|Los Angeles
+Arquivo X|1993|Chris Carter|David Duchovny|Fox Mulder|
+Twin Peaks|1990|David Lynch e Mark Frost|Kyle MacLachlan|Dale Cooper|Twin Peaks
+Euphoria|2019|Sam Levinson|Zendaya|Rue Bennett|
+Chaves|1973|Roberto Gómez Bolaños|Roberto Gómez Bolaños|Chaves|
+The Boys|2019|Eric Kripke|Karl Urban|Billy Butcher|
+Vikings|2013|Michael Hirst|Travis Fimmel|Ragnar Lothbrok|
+Downton Abbey|2010|Julian Fellowes|Hugh Bonneville|Robert Crawley|
+Supernatural|2005|Eric Kripke|Jared Padalecki|Sam Winchester|
+Gossip Girl|2007|Josh Schwartz e Stephanie Savage|Blake Lively|Serena van der Woodsen|Nova York
+Smallville|2001|Alfred Gough e Miles Millar|Tom Welling|Clark Kent|Smallville
+Brooklyn Nine-Nine|2013|Dan Goor e Michael Schur|Andy Samberg|Jake Peralta|Nova York
+Suits|2011|Aaron Korsh|Gabriel Macht|Harvey Specter|Nova York
+The Witcher|2019|Lauren Schmidt Hissrich|Henry Cavill|Geralt de Rívia|
+Black Mirror|2011|Charlie Brooker|||
+Elite|2018|Carlos Montero e Darío Madrona|||`.split('\n').map(l=>l.split('|'));
+const CINETRIV=`Qual filme ganhou o Oscar de Melhor Filme Internacional representando o Brasil pela primeira vez?|Ainda Estou Aqui|Central do Brasil|Cidade de Deus|O Auto da Compadecida
+Qual foi o primeiro filme de língua não inglesa a ganhar o Oscar de Melhor Filme?|Parasita|Roma|O Artista|A Vida é Bela
+Qual filme tem o recorde de 11 Oscars, empatado com Ben-Hur e Titanic?|O Senhor dos Anéis: O Retorno do Rei|Avatar|Forrest Gump|O Poderoso Chefão
+Qual ator ganhou o Oscar de Melhor Ator por O Regresso?|Leonardo DiCaprio|Tom Hardy|Matt Damon|Eddie Redmayne
+Qual atriz brasileira foi indicada ao Oscar de Melhor Atriz por Central do Brasil?|Fernanda Montenegro|Fernanda Torres|Sônia Braga|Regina Casé
+Qual atriz brasileira ganhou o Globo de Ouro por Ainda Estou Aqui?|Fernanda Torres|Fernanda Montenegro|Alice Braga|Bruna Marquezine
+Em que cidade fica Hollywood?|Los Angeles|Nova York|San Francisco|Las Vegas
+Qual estúdio criou o Mickey Mouse?|Disney|Warner Bros.|Pixar|DreamWorks
+Qual estúdio fez o primeiro longa-metragem todo em animação por computador, Toy Story?|Pixar|DreamWorks|Disney|Blue Sky
+Qual é o nome do prêmio mais famoso do Festival de Cannes?|Palma de Ouro|Leão de Ouro|Urso de Ouro|Globo de Ouro
+Qual prêmio é entregue no Festival de Veneza?|Leão de Ouro|Palma de Ouro|Urso de Ouro|Concha de Ouro
+Qual prêmio é entregue no Festival de Berlim?|Urso de Ouro|Leão de Ouro|Palma de Ouro|Kikito
+Como se chama o principal prêmio do Festival de Gramado?|Kikito|Palma de Ouro|Leão de Ouro|Candango
+Qual plataforma lançou a série Stranger Things?|Netflix|HBO|Disney+|Prime Video
+Qual canal produziu Game of Thrones?|HBO|Netflix|AMC|FX
+Qual canal exibiu Breaking Bad originalmente?|AMC|HBO|Netflix|Showtime
+Qual plataforma lançou The Mandalorian?|Disney+|Netflix|HBO Max|Apple TV+
+Qual plataforma lançou Ted Lasso?|Apple TV+|Netflix|Prime Video|Hulu
+Qual plataforma lançou The Boys?|Prime Video|Netflix|Disney+|HBO Max
+Em qual série os personagens frequentam o café Central Perk?|Friends|How I Met Your Mother|Seinfeld|The Big Bang Theory
+Em qual série os amigos frequentam o bar MacLaren's?|How I Met Your Mother|Friends|The Office|Brooklyn Nine-Nine
+Em qual série aparece a empresa de papel Dunder Mifflin?|The Office|Parks and Recreation|Suits|Mad Men
+Em qual série existe o Mundo Invertido?|Stranger Things|Dark|Arquivo X|Lost
+Em qual série os assaltantes usam nomes de cidades, como Tóquio e Berlim?|La Casa de Papel|Elite|Narcos|Round 6
+Qual é o nome do bar de Moe em Os Simpsons?|Taverna do Moe|Central Perk|MacLaren's|Krusty Burger
+Qual é o trono mais famoso de Game of Thrones?|Trono de Ferro|Trono de Ouro|Trono de Dragão|Trono de Gelo
+Em qual série Walter White usa o nome Heisenberg?|Breaking Bad|Better Call Saul|Narcos|Ozark
+Qual é o nome da família de Wandinha?|Addams|Munster|Simpson|Griffin
+Qual é o planeta natal do Superman?|Krypton|Asgard|Vulcano|Tatooine
+Qual é o nome da escola de magia de Harry Potter?|Hogwarts|Nunca Mais|Xavier|Durmstrang
+Qual é o nome da nave de Han Solo em Star Wars?|Millennium Falcon|Enterprise|Nostromo|Serenity
+Qual é o nome do dinossauro de Toy Story?|Rex|Slinky|Bala no Alvo|Porquinho
+Qual é o nome do peixe-palhaço filho de Marlin?|Nemo|Dory|Gill|Bruce
+Qual é o nome do leão vilão de O Rei Leão?|Scar|Mufasa|Simba|Nala
+Em qual cidade mora o Batman?|Gotham|Metrópolis|Star City|Central City
+Qual é a identidade secreta do Homem-Aranha?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark
+Qual objeto Frodo precisa destruir em O Senhor dos Anéis?|O Um Anel|A Pedra Filosofal|O Martelo de Thor|A Joia da Alma
+Qual é o nome do navio do capitão Jack Sparrow?|Pérola Negra|Holandês Voador|Vingança da Rainha Ana|Nautilus
+Qual carro é a máquina do tempo em De Volta para o Futuro?|DeLorean|Mustang|Fusca|Camaro
+Qual é o nome do robô de limpeza em WALL-E?|WALL-E|EVA|BB-8|R2-D2
+Qual pílula Neo toma em Matrix para descobrir a verdade?|Vermelha|Azul|Verde|Amarela
+Qual atriz interpretou Hermione nos filmes de Harry Potter?|Emma Watson|Emma Stone|Keira Knightley|Natalie Portman
+Qual ator interpretou Gandalf em O Senhor dos Anéis?|Ian McKellen|Patrick Stewart|Christopher Lee|Anthony Hopkins
+Qual ator interpretou o Coringa em O Cavaleiro das Trevas?|Heath Ledger|Jared Leto|Joaquin Phoenix|Jack Nicholson
+Qual ator dá voz ao Woody na versão original de Toy Story?|Tom Hanks|Tim Allen|Billy Crystal|Robin Williams
+Qual série brasileira da Netflix se passa numa ilha onde jovens disputam um lugar no Maralto?|3%|Sintonia|Cidade Invisível|Bom Dia, Verônica
+Qual novela brasileira tem a personagem Odete Roitman?|Vale Tudo|Avenida Brasil|Roque Santeiro|O Clone
+Em qual novela aparece a vilã Carminha?|Avenida Brasil|Vale Tudo|Senhora do Destino|Amor à Vida
+Qual personagem de Chaves vive dentro de um barril?|Chaves|Quico|Seu Madruga|Chiquinha`.split('\n').map(l=>l.split('|'));
+
+function Cine(){
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const uniq=a=>[...new Set(a.filter(Boolean))];
+ const NOCF=new Set(['Bruce Wayne','Tony Stark','Steve Rogers','Coringa','Thor','Clark Kent','Peter Parker','Logan','Harry Potter']);
+ const P={fdir:uniq(FILMS.map(f=>f[2])),fact:uniq(FILMS.map(f=>f[3]).concat(SERIES.map(s=>s[3]))),ftit:FILMS.map(f=>f[0]),sdir:uniq(SERIES.map(s=>s[2])),stit:SERIES.map(s=>s[0]),city:uniq(SERIES.map(s=>s[5]).concat(['Chicago','Boston','Paris','Roma','Tóquio','Toronto','Dublin','Sydney']))};
+ const pick=(c,pool,n=3)=>sh(pool.filter(x=>x!==c)).slice(0,n);
+ const yrs=y=>{const s=new Set();while(s.size<3){const d=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*7)),v=+y+d;if(v<=2026)s.add(String(v))}return[...s]};
+ const BANK=[];const add=(cat,key,ask,c,wr,icon)=>BANK.push({cat,key,ask,c,wr,icon});
+ for(const[t,y,d,a,ch]of FILMS){add('film','fd'+t,`Quem dirigiu "${t}"?`,d,()=>pick(d,P.fdir),'🎬');add('film','fy'+t,`Em que ano foi lançado "${t}"?`,y,()=>yrs(y),'📅');
+  if(a)add('film','fa'+t,`Quem interpretou ${ch} em "${t}"?`,a,()=>pick(a,P.fact),'🎭');
+  if(ch&&!NOCF.has(ch))add('film','fc'+t,`Em que filme aparece o personagem ${ch}?`,t,()=>pick(t,P.ftit),'🍿')}
+ for(const[t,y,d,a,ch,city]of SERIES){add('serie','sd'+t,`Quem criou a série "${t}"?`,d,()=>pick(d,P.sdir),'📺');add('serie','sy'+t,`Em que ano estreou a série "${t}"?`,y,()=>yrs(y),'📅');
+  if(a&&ch)add('serie','sa'+t,`Quem interpreta ${ch} em "${t}"?`,a,()=>pick(a,P.fact),'🎭');
+  if(ch&&!NOCF.has(ch))add('serie','sc'+t,`Em que série aparece o personagem ${ch}?`,t,()=>pick(t,P.stit),'🛋️');
+  if(city)add('serie','sl'+t,`Em que lugar se passa a série "${t}"?`,city,()=>pick(city,P.city),'📍')}
+ for(const q of CINETRIV)add('triv','ct'+q[0],q[0],q[1],()=>q.slice(2),'🏆');
+ const MODES=[{k:'film',t:'Filmes',s:'Diretores, anos, atores e personagens',c:'#c62828'},{k:'serie',t:'Séries',s:'Criadores, estreias, elenco e cenários',c:'#1565c0'},{k:'triv',t:'Curiosidades',s:'Prêmios, plataformas e detalhes',c:'#6a1b9a'},{k:'mix',t:'Misturado',s:'Um pouco de tudo',c:'#ef6c00'}];
+ const CNT={film:BANK.filter(q=>q.cat==='film').length,serie:BANK.filter(q=>q.cat==='serie').length,triv:BANK.filter(q=>q.cat==='triv').length,mix:BANK.length};
+ let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SK('lt_cine_seen'))||'[]'))}catch(e){}
+ const saveSeen=()=>{try{localStorage.setItem(SK('lt_cine_seen'),JSON.stringify([...seen].slice(-3000)))}catch(e){}};
+ const S={state:'menu',mode:null,n:10,q:[],i:0,score:0,right:0,pick:-1,wait:0,t:0,timer:0,streak:0};
+ function begin(){const pool=BANK.filter(q=>S.mode.k==='mix'||q.cat===S.mode.k);let fresh=pool.filter(q=>!seen.has(q.key));if(fresh.length<S.n){for(const q of pool)seen.delete(q.key);fresh=pool}
+  S.q=sh(fresh).slice(0,S.n).map(q=>{const opts=sh([q.c,...q.wr()]);return{...q,opts,ans:opts.indexOf(q.c)}});S.i=0;S.score=0;S.right=0;S.pick=-1;S.state='q';S.timer=15}
+ function answer(i){if(S.pick>=0)return;S.pick=i;const q=S.q[S.i],ok=i===q.ans;seen.add(q.key);saveSeen();if(ok){S.right++;S.streak++;S.score+=100+Math.round(S.timer*10)+Math.min(5,S.streak)*20}else S.streak=0;S.wait=ok?1.1:1.9}
+ const menuB=()=>{const w=Math.min(W-40,340),x=(W-w)/2,h=Math.min(88,(H-260)/4-12);return MODES.map((m,i)=>({...m,x,y:160+i*(h+12),w,h}))};
+ const lenB=()=>{const w=Math.min(W-40,330),x=(W-w)/2;return[10,20,50,100].map((n,i)=>({n,x,y:H*.3+i*82,w,h:70}))};
+ const optB=()=>{const w=Math.min(W-30,360),x=(W-w)/2,h=56;return[0,1,2,3].map(i=>({x,y:H*.5+i*(h+10),w,h,i}))};
+ const wrap=(t,maxW,px)=>{g.font=font(px);const ws=t.split(' '),L=[];let cur='';for(const w of ws){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>maxW&&cur){L.push(cur);cur=w}else cur=tt}L.push(cur);return L};
+ return{_s:S,hint:'',
+ down(x,y){if(S.state==='menu'){for(const m of menuB())if(x>m.x&&x<m.x+m.w&&y>m.y&&y<m.y+m.h){S.mode=m;S.state='len'}return}
+  if(S.state==='len'){for(const b of lenB())if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h){S.n=b.n;begin()}return}
+  if(S.state==='q'&&S.pick<0)for(const b of optB())if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h)answer(b.i)},
+ update(dt){S.t+=dt;if(S.state!=='q')return;if(S.pick<0){S.timer-=dt;if(S.timer<=0){S.timer=0;answer(-1)}}else{S.wait-=dt;if(S.wait<=0){S.i++;S.pick=-1;S.timer=15;if(S.i>=S.q.length){S.state='done';const p=Math.round(S.right/S.n*100);end(S.score,p>=80?'Cinéfilo de primeira!':p>=50?'Muito bem!':'Continue maratonando',`${S.mode.t}: você acertou ${S.right} de ${S.n} (${p}%) e fez ${S.score} pontos.`,'Jogar de novo')}}}},
+ draw(){const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1a0f1f');bg.addColorStop(1,'#07050a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  for(let i=0;i<14;i++){g.fillStyle='#ffffff10';g.fillRect(6,i*H/14+8,10,H/28);g.fillRect(W-16,i*H/14+8,10,H/28)}
+  if(S.state==='menu'){label('Cinema & Séries',W/2,100,30,'#ffd23f');g.font='800 13px Nunito,sans-serif';g.textAlign='center';g.fillStyle='#ddd';g.fillText(`${BANK.length} perguntas · escolha o tema`,W/2,132);
+   for(const m of menuB()){g.fillStyle=m.c;g.beginPath();g.roundRect(m.x,m.y,m.w,m.h,16);g.fill();g.textAlign='left';g.font=font(22);g.fillStyle='#fff';g.fillText(m.t,m.x+18,m.y+m.h/2-2);g.font='800 12px Nunito,sans-serif';g.fillStyle='#ffffffcc';g.fillText(`${m.s} · ${CNT[m.k]} perguntas`,m.x+18,m.y+m.h/2+18)}
+   $('#score').textContent='';$('#extra').textContent='';return}
+  if(S.state==='len'){label(S.mode.t,W/2,H*.16,30,'#ffd23f');label('Quantas perguntas?',W/2,H*.16+38,18,'#fff');for(const b of lenB()){g.fillStyle=S.mode.c;g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,16);g.fill();g.font=font(24);g.textAlign='center';g.fillStyle='#fff';g.fillText(b.n+' perguntas',b.x+b.w/2,b.y+b.h/2+8)}
+   g.font='800 12px Nunito,sans-serif';g.fillStyle='#ccc';g.fillText('As perguntas que você já viu ficam para depois.',W/2,H*.3+4*82+16);return}
+  if(S.i>=S.q.length)return;const q=S.q[S.i];
+  g.fillStyle='#ffffff22';g.fillRect(24,70,W-48,6);g.fillStyle='#ffd23f';g.fillRect(24,70,(W-48)*(S.timer/15),6);
+  g.font='800 13px Nunito,sans-serif';g.textAlign='left';g.fillStyle='#ddd';g.fillText(`Pergunta ${S.i+1}/${S.n}`,24,96);g.textAlign='right';g.fillText(`${S.score} pts`,W-24,96);
+  g.textAlign='center';g.textBaseline='middle';g.font=`${Math.round(H*.07)}px sans-serif`;g.fillText(q.icon,W/2,H*.19);
+  const ls=wrap(q.ask,W-50,22);ls.forEach((l,k)=>{g.fillStyle='#fff';g.fillText(l,W/2,H*.34+k*29-(ls.length-1)*14.5)});g.textBaseline='alphabetic';
+  for(const b of optB()){const st=S.pick<0?0:b.i===q.ans?1:b.i===S.pick?2:3;g.fillStyle=st===1?'#2e9e44':st===2?'#d63a2f':st===3?'#ffffff12':'#ffffff22';g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,14);g.fill();g.strokeStyle='#ffffff40';g.lineWidth=1.5;g.stroke();
+   const t=q.opts[b.i];g.font=font(Math.min(18,(b.w-30)/t.length*1.9));g.fillStyle=st===3?'#ffffff88':'#fff';g.fillText(t,b.x+b.w/2,b.y+b.h/2+7)}
+  $('#score').textContent=`${S.right} acertos`;$('#extra').textContent='';
+ }};
+}
+
+/* ---------- 21 (Blackjack) ---------- */
+let bjBest=0;
+function Blackjack(){
+ const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SU=['♠','♥','♦','♣'];
+ const S={state:'bet',chips:1000,bet:0,last:50,shoe:[],me:[],dl:[],hide:true,msg:'Faça sua aposta',msgT:99,t:0,dT:0,res:'',doubled:false,hands:0,peak:1000,btns:[],win:0};
+ function shoe(){S.shoe=[];for(let d=0;d<6;d++)for(let s=0;s<4;s++)for(let r=0;r<13;r++)S.shoe.push({r,s});for(let i=S.shoe.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.shoe[i],S.shoe[j]]=[S.shoe[j],S.shoe[i]]}}
+ shoe();const draw1=()=>{if(S.shoe.length<60){shoe();S.msg='Baralho embaralhado';S.msgT=1.2}return S.shoe.pop()};
+ const val=h=>{let t=0,a=0;for(const c of h){const v=c.r===0?11:c.r>=9?10:c.r+1;t+=v;if(c.r===0)a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}};
+ const isBJ=h=>h.length===2&&val(h).t===21;
+ function deal(){if(S.bet<=0||S.bet>S.chips)return;S.chips-=S.bet;S.last=S.bet;S.me=[draw1(),draw1()];S.dl=[draw1(),draw1()];S.hide=true;S.doubled=false;S.res='';S.hands++;S.state='play';S.msg='';
+  if(isBJ(S.me)||isBJ(S.dl)){S.hide=false;finish()}}
+ function hit(){if(S.state!=='play')return;S.me.push(draw1());if(val(S.me).t>21){S.hide=false;finish()}else if(val(S.me).t===21)stand()}
+ function stand(){if(S.state!=='play')return;S.state='dealer';S.hide=false;S.dT=.7}
+ function dbl(){if(S.state!=='play'||S.me.length!==2||S.chips<S.bet)return;S.chips-=S.bet;S.bet*=2;S.doubled=true;S.me.push(draw1());if(val(S.me).t>21){S.hide=false;finish()}else stand()}
+ function finish(){const m=val(S.me).t,d=val(S.dl).t,mb=isBJ(S.me),db=isBJ(S.dl);let pay=0,res;
+  if(m>21){res='Estourou! Você perdeu';pay=0}else if(mb&&!db){res='Blackjack! Paga 3 para 2';pay=S.bet+Math.floor(S.bet*1.5)}else if(db&&!mb){res='A banca fez Blackjack';pay=0}
+  else if(d>21){res='A banca estourou! Você ganhou';pay=S.bet*2}else if(m>d){res='Você ganhou!';pay=S.bet*2}else if(m<d){res='A banca ganhou';pay=0}else{res='Empate: aposta devolvida';pay=S.bet}
+  S.chips+=pay;S.win=pay-S.bet;S.res=res;S.msg=res+(S.win>0?` (+${S.win})`:S.win<0?` (${S.win})`:'');S.msgT=99;S.state='done';S.peak=Math.max(S.peak,S.chips);
+  if(S.chips<=0){setTimeout(()=>end(S.peak,'Sem fichas','Suas fichas acabaram depois de '+S.hands+' mãos. Maior saldo: '+S.peak+'.','Tentar de novo'),1400)}
+  else if(S.chips>=5000){setTimeout(()=>end(S.chips,'Você quebrou a banca!',`Chegou a ${S.chips} fichas em ${S.hands} mãos.`,'Jogar de novo'),1400)}}
+ const geo=()=>{const cw=Math.min(64,(W-60)/5),ch=cw*1.45,tt=134,by=H-150;return{cw,ch,tt,by,th:by-14-tt}};
+ function card(c,x,y,w,hh,up){g.save();g.translate(x,y);g.lineWidth=2;g.strokeStyle=OUT;
+  if(!up){rr(g,-w/2,-hh/2,w,hh,Math.min(8,w*.15),'#c62828');g.save();g.beginPath();g.roundRect(-w/2+4,-hh/2+4,w-8,hh-8,4);g.clip();g.strokeStyle='#ffffff55';g.lineWidth=1.2;for(let k=-hh;k<hh;k+=8){g.beginPath();g.moveTo(-w,k);g.lineTo(w,k+w*1.2);g.moveTo(-w,k+w*1.2);g.lineTo(w,k);g.stroke()}g.restore();g.restore();return}
+  rr(g,-w/2,-hh/2,w,hh,Math.min(8,w*.15),'#fffdf6');const col=c.s===1||c.s===2?'#d62839':'#1a1030';g.fillStyle=col;g.textAlign='left';g.font=font(w*.3);g.fillText(RK[c.r],-w/2+5,-hh/2+w*.32);g.font=`${Math.round(w*.22)}px sans-serif`;g.fillText(SU[c.s],-w/2+5,-hh/2+w*.55);
+  g.textAlign='center';g.font=`${Math.round(w*.55)}px sans-serif`;g.fillText(SU[c.s],0,hh*.18);g.restore()}
+ function hand(h,y,hide){const G=geo(),n=h.length,sp=Math.min(G.cw*.62,(W-80-G.cw)/Math.max(1,n-1));h.forEach((c,i)=>card(c,W/2+(i-(n-1)/2)*sp,y,G.cw,G.ch,!(hide&&i===1)))}
+ const chipV=[10,25,50,100,250];
+ return{_s:S,hint:'',
+ down(x,y){for(const b of S.btns)if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h){b.fn();return}},
+ update(dt){S.t+=dt;if(S.state==='dealer'){S.dT-=dt;if(S.dT<=0){const v=val(S.dl);if(v.t<17){S.dl.push(draw1());S.dT=.65}else finish()}}},
+ draw(){const G=geo();const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0d5ea8');bg.addColorStop(1,'#07294d');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const tx=8,ty=G.tt,tw=W-16,th=G.th;g.save();g.shadowColor='#0008';g.shadowBlur=18;g.shadowOffsetY=6;g.fillStyle='#6b3d1a';g.beginPath();g.roundRect(tx,ty,tw,th,Math.min(120,tw/2.4));g.fill();g.restore();
+  const fe=g.createRadialGradient(W/2,ty+th/2,20,W/2,ty+th/2,Math.max(tw,th)*.6);fe.addColorStop(0,'#33a24e');fe.addColorStop(1,'#145c28');g.fillStyle=fe;g.beginPath();g.roundRect(tx+12,ty+12,tw-24,th-24,Math.min(108,tw/2.6));g.fill();
+  g.font=font(13);g.textAlign='center';g.fillStyle='#ffffff55';g.fillText('BLACKJACK PAGA 3 PARA 2',W/2,ty+th*.47);g.font='800 11px Nunito,sans-serif';g.fillText('A banca para no 17',W/2,ty+th*.47+16);
+  const pw=Math.min(W-24,330);g.fillStyle='#00000088';g.beginPath();g.roundRect(W/2-pw/2,60,pw,32,10);g.fill();g.font=font(15);g.textAlign='left';g.fillStyle='#fff';g.fillText('FICHAS',W/2-pw/2+12,82);g.fillStyle='#ffd23f';g.font=font(19);g.fillText(S.chips,W/2-pw/2+78,83);g.textAlign='right';g.fillStyle='#fff';g.font=font(15);g.fillText('APOSTA',W/2+pw/2-70,82);g.fillStyle='#ffd23f';g.font=font(19);g.fillText(S.bet,W/2+pw/2-12,83);
+  const dy=ty+th*.24,my=ty+th*.74;
+  const tag=(txt,y)=>{g.font=font(14);const w=g.measureText(txt).width+22;g.fillStyle='#000000a0';g.beginPath();g.roundRect(W/2-w/2,y,w,24,12);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(txt,W/2,y+17)};
+  if(S.dl.length){hand(S.dl,dy,S.hide);tag(S.hide?`Banca: ${val([S.dl[0]]).t} + ?`:`Banca: ${val(S.dl).t}`,dy-G.ch/2-30)}else tag('Banca',dy-12);
+  if(S.me.length){hand(S.me,my,false);const v=val(S.me);tag(`Você: ${v.t}${v.soft&&v.t<21?' (ou '+(v.t-10)+')':''}`,my+G.ch/2+8)}
+  if(S.msgT>0&&S.msg){g.font=font(16);const mw=Math.min(W-20,g.measureText(S.msg).width+32);g.fillStyle='#000000bb';g.beginPath();g.roundRect(W/2-mw/2,99,mw,30,15);g.fill();g.fillStyle='#ffd23f';g.textAlign='center';g.fillText(S.msg,W/2,120)}
+  S.btns=[];const B=(t,fn,c,w)=>S.btns.push({t,fn,c,w});
+  if(S.state==='bet'||S.state==='done'){
+   if(S.state==='done'){B('Nova mão',()=>{S.state='bet';S.me=[];S.dl=[];S.bet=Math.min(S.last,S.chips);S.msg='Faça sua aposta';S.msgT=99},'#2e9e44')}
+   else{B('Limpar',()=>{S.bet=0},'#555');B('Distribuir',()=>deal(),S.bet>0?'#2e9e44':'#2e9e4455')}}
+  else if(S.state==='play'){B('Pedir',hit,'#2e9e44');B('Parar',stand,'#d63a2f');if(S.me.length===2&&S.chips>=S.bet)B('Dobrar',dbl,'#ff8a00')}
+  const n=S.btns.length,bw=Math.min(120,(W-30)/Math.max(1,n)-10),tot=n*(bw+10)-10;
+  S.btns.forEach((b,i)=>{b.x=W/2-tot/2+i*(bw+10);b.y=G.by+10;b.w=bw;b.h=50;g.fillStyle=b.c;g.beginPath();g.roundRect(b.x,b.y,bw,50,12);g.fill();g.strokeStyle='#ffffffaa';g.lineWidth=2;g.stroke();g.font=font(18);g.textAlign='center';g.fillStyle='#fff';g.fillText(b.t,b.x+bw/2,b.y+32)});
+  if(S.state==='bet'){const cs=Math.min(56,(W-40)/5-8);chipV.forEach((v,i)=>{const x=W/2+(i-2)*(cs+10),y=G.by+90,ok=S.bet+v<=S.chips;const col=['#e0e0e0','#e53935','#1e88e5','#212121','#8e24aa'][i];g.globalAlpha=ok?1:.35;g.fillStyle=col;g.beginPath();g.arc(x,y,cs/2,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.arc(x,y,cs/2-4,0,7);g.stroke();g.setLineDash([]);g.font=font(15);g.fillStyle=i===0?'#222':'#fff';g.textAlign='center';g.fillText(v,x,y+5);g.globalAlpha=1;
+   S.btns.push({x:x-cs/2,y:y-cs/2,w:cs,h:cs,fn:()=>{if(S.bet+v<=S.chips)S.bet+=v}})})}
+  $('#score').textContent=S.chips+' fichas';$('#extra').textContent='Meta: 5000';
  }};
 }
 
