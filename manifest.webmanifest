@@ -1,17 +1,30 @@
 {
-  "name": "Liga Turbo",
-  "short_name": "Liga Turbo",
-  "description": "Minijogos com os heróis da Liga Turbo",
+  "name": "Games Dajo",
+  "short_name": "Games Dajo",
+  "description": "Games Dajo: minijogos para celular, offline",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1b1240",
-  "theme_color": "#1b1240",
+  "background_color": "#0a1a33",
+  "theme_color": "#0a1a33",
   "lang": "pt-BR",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
